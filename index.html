@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>“Only connect!”</title>
-<meta name="description" content="A literary word-grouping puzzle. Link four books, authors, and characters at a time.">
+<meta name="description" content="A literary word-grouping puzzle. Link four books, authors, genres, characters, and other categories at a time.">
 <meta name="theme-color" content="#ece3d0">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;700&family=Playfair+Display:wght@700;900&family=Caveat:wght@500&display=swap" rel="stylesheet">
 <style>
 :root{--red:#d00000;--amber:#ffba08;--blue:#3f88c5;--navy:#032b43;--teal:#136f63;
 --page:#ece3d0;--page2:#e0d4ba;--ink:#032b43;--muted:#586c76;--line:#c9bb99;--cover:#fffaf0;--btn:#032b43;--btnink:#fffaf0;
---disp:'Playfair Display',Georgia,'Times New Roman',serif;--bw:min(100%,500px)}
-@supports (width:1dvh){:root{--bw:min(100%,500px,max(calc((100dvh - 400px)/1.1),300px))}}
+--disp:'Playfair Display',Georgia,'Times New Roman',serif;--bw:min(calc(100% - 40px),500px)}
+@supports (width:1dvh){:root{--bw:min(calc(100% - 40px),500px,max(calc((100dvh - 400px)/1.1),300px))}}
 @media (prefers-color-scheme:dark){:root{--page:#08161f;--page2:#0e2431;--ink:#f3ead6;--muted:#9fb3bc;--line:#1f3b4c;--btn:#f3ead6;--btnink:#08161f}}
 *{box-sizing:border-box}html{height:100%}
 body{margin:0;color:var(--ink);background:var(--page) repeating-linear-gradient(0deg,rgba(3,43,67,.035) 0 1px,transparent 1px 4px);font:17px/1.35 'EB Garamond',Georgia,'Times New Roman',serif;height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
@@ -28,7 +28,7 @@ h1::before{display:inline-block;width:.42em;height:.95em;margin-right:.3em;verti
 .icon-btn:hover{background:var(--page2)}
 button:focus-visible,dialog:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 #prompt{text-align:center;margin:0 0 14px;font-size:1.1rem;font-style:italic}
-#stage{width:var(--bw);margin:0 auto;display:flex;flex-direction:column;gap:9px}
+#stage{width:100%;display:flex;flex-direction:column;gap:9px}
 .solved{position:relative;border-radius:4px 9px 9px 4px;padding:12px 12px 12px 26px;text-align:center;min-height:4.6rem;display:flex;flex-direction:column;justify-content:center;box-shadow:inset 0 0 0 2px rgba(255,250,240,.5),0 5px 9px -4px rgba(3,43,67,.6)}
 .solved.fresh{animation:pop .35s ease-out}
 .solved::before{content:"";position:absolute;left:0;top:0;bottom:0;width:15px;border-radius:4px 0 0 4px;background:linear-gradient(90deg,rgba(0,0,0,.32),rgba(0,0,0,.06));box-shadow:inset -2px 0 0 rgba(255,250,240,.45)}
@@ -54,7 +54,7 @@ button:focus-visible,dialog:focus-visible{outline:3px solid var(--blue);outline-
 .ribbon::after{content:"";position:absolute;left:50%;top:8%;bottom:28%;border-left:1px dashed rgba(255,255,255,.5)}
 .tile[aria-pressed="true"] .ribbon{opacity:1;transform:none}
 .tile.bounce{animation:bounce .45s ease}.tile.shake{animation:shake .45s ease}
-#msg{min-height:1.5rem;text-align:center;margin:14px 0 2px;font-size:1.05rem;font-weight:700;font-style:italic}
+#msg{min-height:1.5rem;text-align:center;margin:8px 0 2px;font-size:1.05rem;font-weight:700;font-style:italic}
 #mistakes{display:flex;align-items:center;justify-content:center;gap:9px;margin:4px 0 14px}
 #dots{display:inline-flex;gap:6px}
 .dot{position:relative;width:18px;height:18px;transition:transform .25s,opacity .25s}.dot::before,.dot::after{content:"";position:absolute;left:50%;top:50%;width:100%;height:4px;border-radius:2px;background:var(--red);transform:translate(-50%,-50%) rotate(45deg)}.dot::after{transform:translate(-50%,-50%) rotate(-45deg)}.dot.lost{opacity:.2;transform:scale(.75);filter:grayscale(1)}
@@ -87,6 +87,19 @@ dialog::backdrop{background:rgba(2,20,32,.65)}
 @media (prefers-color-scheme:dark){.aside.ok{color:#5fd0bd}.aside.bad{color:#ff7a7a}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .aside{text-align:center;font-style:italic;color:var(--muted);margin:0 0 12px}
+#hintKey{text-align:center;margin:0 0 14px;font-size:1rem;font-style:italic;color:var(--muted)}
+.mani-ico{font:400 1.35rem/1 'Segoe UI Symbol','Apple Symbols','Noto Sans Symbols',Georgia,serif;font-style:normal;color:var(--ink);vertical-align:-.1em}
+#playArea{position:relative;width:var(--bw);margin:0 auto}
+.mani{position:absolute;z-index:4;width:30px;height:34px;padding:0;border:0;background:none;color:var(--ink);font:400 1.65rem/1 'Segoe UI Symbol','Apple Symbols','Noto Sans Symbols',Georgia,serif;cursor:pointer;transition:transform .2s,color .2s,opacity .2s}
+.mani.m1{left:-30px;top:12%}.mani.m2{right:-30px;top:47%}.mani.m3{left:-30px;top:80%}
+.mani.m1:not(:disabled):hover,.mani.m3:not(:disabled):hover{transform:translateX(4px)}
+.mani.m2:not(:disabled):hover{transform:translateX(-4px)}
+.mani.used{color:var(--red);cursor:default}.mani.moot{opacity:.22;cursor:default}
+#notebook{width:var(--bw);margin:14px auto 0;padding:0 14px 0 44px;border-radius:3px 8px 8px 3px;color:#0b2f4a;
+  background:linear-gradient(90deg,transparent 31px,rgba(208,0,0,.6) 31px 32px,transparent 32px),repeating-linear-gradient(#fffaf0 0 27px,#bcd3e6 27px 28px);
+  box-shadow:inset 0 0 0 1px rgba(3,43,67,.18),0 5px 9px -5px rgba(3,43,67,.55);animation:pop .3s ease-out}
+.note{position:relative;font:500 1.3rem/28px 'Caveat','Segoe Script','Bradley Hand','Comic Sans MS',cursive}
+.note .nk{position:absolute;left:-32px;color:var(--red);font:400 1.1rem/28px 'Segoe UI Symbol','Apple Symbols',Georgia,serif}
 .error{max-width:480px;margin:40px auto;padding:20px;border:2px solid var(--line);border-radius:12px;line-height:1.5}.error code{background:var(--page2);padding:1px 5px;border-radius:4px}
 @keyframes pop{from{transform:scale(.94);opacity:0}to{transform:scale(1);opacity:1}}
 @keyframes bounce{0%,100%{transform:none}35%{transform:translateY(-16px)}65%{transform:translateY(-3px)}}
@@ -111,12 +124,19 @@ dialog::backdrop{background:rgba(2,20,32,.65)}
 
   <main id="main" hidden>
     <p id="prompt">Create four groups of four!</p>
+    <div id="playArea">
     <div id="stage">
       <div id="solved" style="display:contents"></div>
       <div id="board" role="group" aria-label="Puzzle tiles"></div>
     </div>
+    <button class="mani m1" data-k="0" aria-label="Hint 1" title="Hint">☞︎</button>
+    <button class="mani m2" data-k="1" aria-label="Hint 2" title="Hint">☜︎</button>
+    <button class="mani m3" data-k="2" aria-label="Hint 3" title="Hint">☞︎</button>
+    </div>
+    <div id="notebook" hidden><div id="noteList"></div></div>
     <div id="msg" role="status" aria-live="polite"></div>
     <div id="mistakes"><span>Mistakes remaining:</span><span id="dots" aria-hidden="true"></span><span class="sr" hidden id="mistakesText"></span></div>
+    <p id="hintKey"><span class="mani-ico">☞︎</span> = Hint</p>
     <div id="controls">
       <button class="btn" id="shuffleBtn">Shuffle</button>
       <button class="btn" id="deselectBtn" disabled>Deselect All</button>
@@ -159,8 +179,8 @@ dialog::backdrop{background:rgba(2,20,32,.65)}
     <h4>Statistics</h4>
     <div class="stats" id="statsRow"></div>
     <h4 id="nextHead">Next puzzle</h4>
-    <p id="countdown"><span id="cdText"></span>&nbsp;&nbsp;<a href="#" id="notifyLink">Get notified.</a></p>
-    <div class="center"><button class="btn" id="archiveBtn">Past games</button></div>
+    <p id="countdown"><span id="cdText"></span></p>
+    <div class="center" style="gap:10px;flex-wrap:wrap"><button class="btn" id="archiveBtn">Past Games</button><button class="btn" id="futureBtn">Future Games</button></div>
   </div>
 </dialog>
 
@@ -247,13 +267,14 @@ function parseCSV(text){
 function buildGames(rows){
   const head = rows[0].map(h => h.trim().toLowerCase());
   const col = (name, fallback) => { const i = head.indexOf(name); return i >= 0 ? i : fallback; };
-  const iGame = col('game',0), iCat = col('category',1), iE = col('entry1',2), iDiff = col('difficulty',-1), iFact = col('fact1',-1);
-  const map = new Map(), diffs = {}, facts = {};
+  const iGame = col('game',0), iCat = col('category',1), iE = col('entry1',2), iDiff = col('difficulty',-1), iFact = col('fact1',-1), iHint = col('hint1',-1);
+  const map = new Map(), diffs = {}, facts = {}, hints = {};
   rows.slice(1).forEach(r => {
     const id = (r[iGame] || '').trim();
     if (!id) return;
     if (iDiff >= 0 && r[iDiff]) diffs[id] = r[iDiff].trim();
     if (iFact >= 0 && !facts[id]) facts[id] = [0,1,2].map(k => (r[iFact + k] || '').trim()).filter(Boolean);
+    if (iHint >= 0 && !hints[id]) hints[id] = [0,1,2].map(k => (r[iHint + k] || '').trim());
     const entries = [0,1,2,3].map(k => (r[iE + k] || '').trim());
     if (!map.has(id)) map.set(id, []);
     map.get(id).push({ name: (r[iCat] || '').trim(), entries });
@@ -262,7 +283,7 @@ function buildGames(rows){
   map.forEach((cats, id) => {
     const ok = cats.length === 4 && cats.every(c => c.name && c.entries.every(Boolean));
     if (!ok){ console.warn('Skipping game', id, '– needs exactly 4 categories with 4 entries each.'); return; }
-    games.push({ id, cats, difficulty: diffs[id] || '', facts: facts[id] || [] });
+    games.push({ id, cats, difficulty: diffs[id] || '', facts: facts[id] || [], hints: hints[id] || ['','',''] });
   });
   games.sort((a,b) => {
     const x = parseFloat(a.id), y = parseFloat(b.id);
@@ -303,7 +324,7 @@ function freshState(){
   return {
     hash: hashStr(labels.join('|') + game.cats.map(c => c.name).join('|')),
     order: shuffle([...Array(16).keys()], rand),
-    nominal, solved: [], mistakes: 0, guesses: [], tried: [], status: 'playing'
+    nominal, solved: [], mistakes: 0, guesses: [], tried: [], status: 'playing', hints: []
   };
 }
 const save = () => store.set(storageKey, state);
@@ -353,7 +374,27 @@ function render(){
   $('#mistakes').hidden = done;
   els.prompt.textContent = done ? (state.status === 'won' ? 'Well read!' : 'Better luck next time!') : 'Create four groups of four!';
   updateButtons();
+  renderHints();
   requestAnimationFrame(fitTiles);
+}
+function hintsUsed(){ return state.hints || []; }
+function renderHints(){
+  const used = hintsUsed(), playing = state.status === 'playing', has = game.hints.some(Boolean);
+  $('#hintKey').hidden = !playing || !has;
+  document.querySelectorAll('.mani').forEach(b => {
+    const k = +b.dataset.k, isUsed = used.includes(k), solvedK = state.solved.includes(k);
+    b.hidden = !playing || !game.hints[k];
+    b.classList.toggle('used', isUsed);
+    b.classList.toggle('moot', solvedK && !isUsed);
+    b.disabled = isUsed || solvedK;
+  });
+  const list = $('#noteList'); list.replaceChildren();
+  used.forEach(k => { const d = el('div', 'note'); d.append(el('span', 'nk', '\u261e\ufe0e'), document.createTextNode(game.hints[k])); list.appendChild(d); });
+  $('#notebook').hidden = !playing || !used.length;
+}
+function giveHint(k){
+  if (busy || state.status !== 'playing' || hintsUsed().includes(k) || state.solved.includes(k) || !game.hints[k]) return;
+  state.hints = hintsUsed().concat(k); save(); renderHints();
 }
 function updateButtons(){
   els.submit.disabled = sel.length !== 4 || busy;
@@ -546,7 +587,7 @@ function openArchive(){
   if (periodN === 0) list.appendChild(el('p', 'aside', 'No past games yet. Check back after the next game arrives!'));
   $('#resultsDlg').close(); $('#archiveDlg').showModal();
 }
-$('#notifyLink').addEventListener('click', e => { e.preventDefault(); $('#notifyMsg').textContent = ''; $('#notifyDlg').showModal(); setTimeout(() => $('#notifyEmail').focus(), 50); });
+$('#futureBtn').addEventListener('click', () => { $('#notifyMsg').textContent = ''; $('#notifyDlg').showModal(); setTimeout(() => $('#notifyEmail').focus(), 50); });
 $('#notifyForm').addEventListener('submit', e => {
   e.preventDefault();
   const emailInput = $('#notifyEmail').value.trim(), msg = $('#notifyMsg'), btn = $('#notifyBtn');
@@ -562,6 +603,7 @@ $('#archiveBtn').addEventListener('click', openArchive);
 $('#shareBtn').addEventListener('click', share);
 els.results.addEventListener('click', openResults);
 els.submit.addEventListener('click', submit);
+document.querySelectorAll('.mani').forEach(b => b.addEventListener('click', () => giveHint(+b.dataset.k)));
 els.deselect.addEventListener('click', () => { sel = []; els.board.querySelectorAll('.tile').forEach(b => b.setAttribute('aria-pressed','false')); updateButtons(); });
 els.shuffle.addEventListener('click', () => { state.order = shuffle(state.order); save(); render(); });
 let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(fitTiles, 120); });
