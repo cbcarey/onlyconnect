@@ -6,13 +6,14 @@
 <title>“Only connect!”</title>
 <meta name="description" content="A literary word-grouping puzzle. Link four books, authors, genres, characters, and other categories at a time.">
 <meta name="theme-color" content="#ece3d0">
-<!-- Link previews (Facebook, X, Bluesky, Threads, iMessage, Slack, Discord).
-     Once the site is live, change og-image.png below to its full address, e.g. https://YOURNAME.github.io/YOURREPO/og-image.png -->
+<link rel="canonical" href="https://cbcarey.github.io/onlyconnect/">
+<!-- Link previews (Facebook, X, Bluesky, Threads, iMessage, Slack, Discord) -->
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://cbcarey.github.io/onlyconnect/">
 <meta property="og:site_name" content="“Only connect!”">
 <meta property="og:title" content="“Only connect!” A literary word-grouping puzzle">
 <meta property="og:description" content="Link four books, authors, characters, and other literary categories at a time. New games every Monday, Wednesday, and Friday.">
-<meta property="og:image" content="og-image.png">
+<meta property="og:image" content="https://cbcarey.github.io/onlyconnect/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="“Only connect!” book icon with a red bookmark, and the words A literary puzzle and connection game">
@@ -281,6 +282,7 @@ const CONFIG = {
   startDate: '2026-12-19',    // YYYY-MM-DD: Game 1 is live from this day until the second release day (visitors' local time)
   releaseDays: [1, 3, 5],     // days a new game appears: 0=Sun 1=Mon 2=Tue 3=Wed 4=Thu 5=Fri 6=Sat
   maxMistakes: 4,
+  siteUrl: 'https://cbcarey.github.io/onlyconnect/',   // the game's public address, used in shared results
   shareImage: 'apple-touch-icon.png',   // picture shown with your results and attached when sharing from a phone
   siteName: '“Only connect!”',
   social: { itch: 'https://usmgamestudies.itch.io/', instagram: 'https://www.instagram.com/usm.lit.games/', dh: 'https://www.usm.edu/digital-humanities/', english: 'https://www.usm.edu/undergraduate-programs/english.php' },
@@ -566,10 +568,18 @@ function updateStats(won){
 
 /* ---------- share ---------- */
 function gameTitle(){ return `${CONFIG.siteName} — Game #${isPreview ? game.id : viewN + 1}`; }
-function shareUrl(){ return location.origin && location.origin !== 'null' ? location.origin + location.pathname : location.href.split('?')[0]; }
+function shareUrl(){ return CONFIG.siteUrl || (location.origin && location.origin !== 'null' ? location.origin + location.pathname : location.href.split('?')[0]); }
 function gridText(){ return state.guesses.map(g => g.map(c => EMOJI[c]).join('')).join('\n'); }
 function shareFact(){ return (game.facts && game.facts[state.factIdx]) || ''; }
 function shareText(){ return gameTitle() + (shareFact() ? '\n\n' + shareFact() : '') + '\n\n' + shareUrl(); }
+function esc(t){ return String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+// Rich version for email, documents, and chat apps that accept formatting: includes the icon.
+function shareHTML(){
+  const img = CONFIG.shareImage ? `<img src="${esc(new URL(CONFIG.shareImage, CONFIG.siteUrl || location.href).href)}" width="64" height="64" alt="“Only connect!” icon"><br>` : '';
+  const url = esc(shareUrl());
+  return `<div>${img}<b>${esc(gameTitle())}</b>` +
+    (shareFact() ? `<br><br><i>${esc(shareFact())}</i>` : '') + `<br><br><a href="${url}">${url}</a></div>`;
+}
 let shareFile = null;
 function loadShareFile(){
   if (shareFile || !CONFIG.shareImage) return;
@@ -579,12 +589,23 @@ function loadShareFile(){
 }
 async function share(){
   const text = shareText();
-  if (navigator.share){
+  // Phones and tablets: open the share menu (with the icon attached where the app allows).
+  if (navigator.share && matchMedia('(pointer: coarse)').matches){
     const data = { text };
     if (shareFile && navigator.canShare && navigator.canShare({ files: [shareFile] })) data.files = [shareFile];
     try { await navigator.share(data); return; }
     catch(e){ if (e && e.name === 'AbortError') return; }
   }
+  // Computers: copy everything. Rich editors get the icon; plain-text boxes get the text and link.
+  try {
+    if (window.ClipboardItem && navigator.clipboard && navigator.clipboard.write){
+      await navigator.clipboard.write([new ClipboardItem({
+        'text/plain': new Blob([text], { type: 'text/plain' }),
+        'text/html': new Blob([shareHTML()], { type: 'text/html' })
+      })]);
+      toastIn('Copied to clipboard!'); return;
+    }
+  } catch(e){}
   try { await navigator.clipboard.writeText(text); toastIn('Copied to clipboard!'); return; } catch(e){}
   const ta = document.createElement('textarea');
   ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
