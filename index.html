@@ -89,7 +89,7 @@ dialog::backdrop{background:rgba(2,20,32,.65)}
 .close{position:absolute;top:8px;right:8px;width:36px;height:36px;border:0;background:transparent;color:var(--ink);font-size:1.6rem;cursor:pointer;border-radius:50%}
 .close:hover{background:var(--page2)}
 .stats{display:flex;justify-content:space-around;text-align:center}.stats b{display:block;font:900 1.8rem var(--disp)}.stats small{font-size:.85rem;color:var(--muted);display:block;max-width:80px;margin:0 auto}
-#sharePreview{font:1.25rem/1.35 "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;text-align:center;white-space:pre-wrap;background:var(--page2);border-radius:10px;padding:12px;margin:10px 0;user-select:all;-webkit-user-select:all}
+#sharePreview{cursor:pointer;transition:transform .15s,box-shadow .15s;font:1.25rem/1.35 "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;text-align:center;white-space:pre-wrap;background:var(--page2);border-radius:10px;padding:12px;margin:10px 0;user-select:all;-webkit-user-select:all}
 #sharePreview .f{font:1.1rem/1.4 'EB Garamond',Georgia,serif;display:block}#sharePreview .t{font:700 1rem var(--disp);display:block;margin-bottom:6px}#sharePreview .u{font:.8rem 'EB Garamond',serif;display:block;margin-top:6px;color:var(--muted);word-break:break-all}
 #countdown{text-align:center;font-weight:700;margin:6px 0 0}.center{display:flex;justify-content:center;margin-top:8px}
 .example{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:10px 0 4px;font-weight:700;text-align:center}
@@ -132,7 +132,7 @@ dialog::backdrop{background:rgba(2,20,32,.65)}
 .license a{color:var(--ink);font-weight:700;text-decoration:underline;text-underline-offset:2px}
 .license .ccicons{display:inline-flex;gap:4px;vertical-align:-.35em;margin-left:6px;color:var(--ink)}
 .cci{width:22px;height:22px}
-#shareBlock{margin-top:4px}#shareImg{display:block;width:100%;max-width:340px;aspect-ratio:1200/630;height:auto;margin:0 auto 10px;border-radius:8px;box-shadow:0 4px 10px -4px rgba(3,43,67,.6)}
+#shareBlock{margin-top:4px}#sharePreview:hover{transform:translateY(-2px);box-shadow:0 6px 14px -8px rgba(3,43,67,.7)}#sharePreview:focus-visible{outline:3px solid var(--blue,#3f88c5);outline-offset:3px}#shareImg{display:block;width:100%;max-width:340px;aspect-ratio:1200/630;height:auto;margin:0 auto 10px;border-radius:8px;box-shadow:0 4px 10px -4px rgba(3,43,67,.6)}
 .error{max-width:480px;margin:40px auto;padding:20px;border:2px solid var(--line);border-radius:12px;line-height:1.5}.error code{background:var(--page2);padding:1px 5px;border-radius:4px}
 @keyframes pop{from{transform:scale(.94);opacity:0}to{transform:scale(1);opacity:1}}
 @keyframes bounce{0%,100%{transform:none}35%{transform:translateY(-16px)}65%{transform:translateY(-3px)}}
@@ -197,9 +197,10 @@ dialog::backdrop{background:rgba(2,20,32,.65)}
   <div class="dlg">
     <button class="close" data-close aria-label="Close">&times;</button>
     <h2 id="designTitle">Design a Puzzle</h2>
-    <p>To design a puzzle for “Only connect!”, test your ideas at <a href="https://connectionsplus.io/create" target="_blank" rel="noopener">connectionsplus.io/create</a>. Create four groups of four that share something in common, then email your categories to <a href="mailto:craig.carey@usm.edu">craig.carey@usm.edu</a>. I’d love to feature your puzzle in a future edition of “Only connect!”</p>
+    <p>To design a puzzle for “Only connect!”, test your ideas at <a href="https://connectionsplus.io/create" target="_blank" rel="noopener">connectionsplus.io/create</a>. Create four groups of four that share something in common, then email your categories to <a href="mailto:craig.carey@usm.edu">craig.carey@usm.edu</a>. We’d love to feature your puzzle in a future edition of “Only connect!”</p>
     <h4>Note to Teachers</h4>
-    <p>Puzzle design is a fun and engaging activity in the English classroom! It encourages students to discover and create different connections across authors, books, periods, genres, concepts, and other literary categories. It’s also a great way to review class material. “Live in fragments no longer.”</p>
+    <p>“Only connect!” is a fun game to play in the classroom. Students love puzzles, and puzzle design is a creative way to review any class material. It encourages students to find and create different connections across authors, books, periods, genres, concepts, and other literary categories. It’s also a great way to kickstart critical thinking.</p>
+    <p class="about-c"><i>“Live in fragments no longer.”</i> <span style="white-space:nowrap">— E.M. Forster</span></p>
   </div>
 </dialog>
 
@@ -207,9 +208,11 @@ dialog::backdrop{background:rgba(2,20,32,.65)}
   <div class="dlg">
     <button class="close" data-close aria-label="Close">&times;</button>
     <h2 id="aboutTitle">About</h2>
-    <p>“Only connect!” is a literature-themed puzzle and matching game inspired by the New York Times game Connections. New puzzles arrive every Monday, Wednesday, and Friday. The title and epigraph come from E.M. Forster’s <i>Howards End</i> (1910).</p>
+    <p>“Only connect!” is a literature-themed puzzle and matching game inspired by the New York Times game Connections. Find groups of four that share something in common.</p>
+    <p>New puzzles arrive every Monday, Wednesday, and Friday. The title and epigraph of “Only connect!” come from E.M. Forster’s novel <i>Howards End</i> (1910).</p>
     <h4>Credits</h4>
     <p class="about-c">Designed and developed by <b>Dr. Craig Carey</b>, Associate Professor of English at The University of Southern Mississippi. Built with Claude Code.</p>
+    <p class="about-c">Playtested by members of <a href="https://usmgamestudies.itch.io/" target="_blank" rel="noopener">USM Game Studies</a>, a student group sponsored by the <a href="https://www.usm.edu/humanities/index.php" target="_blank" rel="noopener">School of Humanities</a>.</p>
     <h4>License</h4>
     <p class="about-c"><span class="ccicons big"><svg class="cci" aria-hidden="true" focusable="false" viewBox="0 0 30 30" xmlns="http://www.w3.org/2000/svg"><path d="M14.972 0c4.196 0 7.769 1.465 10.715 4.393A14.426 14.426 0 0128.9 9.228C29.633 11.04 30 12.964 30 15c0 2.054-.363 3.978-1.085 5.772a13.77 13.77 0 01-3.2 4.754 15.417 15.417 0 01-4.983 3.322A14.932 14.932 0 0114.973 30c-1.982 0-3.88-.38-5.692-1.14a15.087 15.087 0 01-4.875-3.293c-1.437-1.437-2.531-3.058-3.281-4.862A14.71 14.71 0 010 15c0-1.982.38-3.888 1.138-5.719a15.062 15.062 0 013.308-4.915C7.303 1.456 10.812 0 14.972 0zm.055 2.706c-3.429 0-6.313 1.196-8.652 3.589a12.896 12.896 0 00-2.72 4.031 11.814 11.814 0 00-.95 4.675c0 1.607.316 3.156.95 4.646a12.428 12.428 0 002.72 3.992 12.362 12.362 0 003.99 2.679c1.483.616 3.037.924 4.662.924 1.607 0 3.164-.312 4.675-.937a12.954 12.954 0 004.084-2.705c2.339-2.286 3.508-5.152 3.508-8.6 0-1.66-.304-3.231-.91-4.713a11.994 11.994 0 00-2.651-3.965c-2.412-2.41-5.314-3.616-8.706-3.616zm-.188 9.803l-2.01 1.045c-.215-.445-.477-.758-.79-.937-.312-.178-.602-.268-.87-.268-1.34 0-2.01.884-2.01 2.652 0 .803.17 1.446.509 1.928.34.482.84.724 1.5.724.876 0 1.492-.43 1.85-1.286l1.847.937a4.407 4.407 0 01-1.634 1.728c-.696.42-1.464.63-2.303.63-1.34 0-2.42-.41-3.242-1.233-.821-.82-1.232-1.964-1.232-3.428 0-1.428.416-2.562 1.246-3.401.83-.84 1.879-1.26 3.147-1.26 1.858 0 3.188.723 3.992 2.17zm8.652 0l-1.983 1.045c-.214-.445-.478-.758-.79-.937-.313-.178-.613-.268-.897-.268-1.34 0-2.01.884-2.01 2.652 0 .803.17 1.446.51 1.928.338.482.838.724 1.5.724.874 0 1.49-.43 1.847-1.286l1.875.937a4.606 4.606 0 01-1.66 1.728c-.696.42-1.455.63-2.277.63-1.357 0-2.441-.41-3.253-1.233-.814-.82-1.22-1.964-1.22-3.428 0-1.428.415-2.562 1.246-3.401.83-.84 1.879-1.26 3.147-1.26 1.857 0 3.18.723 3.965 2.17z" fill="currentColor"/></svg><svg class="cci" aria-hidden="true" focusable="false" viewBox="0 0 30 30" xmlns="http://www.w3.org/2000/svg"><path d="M14.973 0c4.213 0 7.768 1.446 10.66 4.34C28.544 7.25 30 10.803 30 15c0 4.215-1.43 7.723-4.287 10.526C22.678 28.51 19.098 30 14.973 30c-4.054 0-7.571-1.474-10.553-4.42C1.474 22.633 0 19.107 0 15S1.474 7.34 4.42 4.34C7.313 1.446 10.83 0 14.973 0zm.054 2.706c-3.41 0-6.295 1.196-8.652 3.589-2.447 2.5-3.67 5.402-3.67 8.706 0 3.321 1.214 6.196 3.642 8.624 2.429 2.429 5.322 3.642 8.679 3.642 3.339 0 6.25-1.222 8.732-3.67 2.358-2.267 3.536-5.133 3.536-8.598 0-3.41-1.197-6.311-3.589-8.705-2.392-2.392-5.285-3.588-8.678-3.588zm4.018 8.57v6.134H17.33v7.286h-4.66V17.41h-1.714v-6.134a.93.93 0 01.28-.683.933.933 0 01.684-.281h6.161c.25 0 .474.093.67.28a.912.912 0 01.294.684zM12.91 7.42c0-1.41.696-2.116 2.09-2.116s2.09.705 2.09 2.116c0 1.393-.697 2.09-2.09 2.09-1.393 0-2.09-.697-2.09-2.09z" fill="currentColor"/></svg><svg class="cci" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 30"><path d="M14.973 0c4.214 0 7.768 1.446 10.66 4.339C28.544 7.232 30 10.786 30 15c0 4.215-1.429 7.723-4.287 10.527C22.678 28.51 19.097 30 14.973 30c-4.072 0-7.59-1.482-10.553-4.446C1.474 22.607 0 19.09 0 15c0-4.107 1.474-7.66 4.42-10.66C7.313 1.446 10.83 0 14.973 0zM3.375 10.956c-.446 1.232-.67 2.58-.67 4.045 0 3.321 1.214 6.196 3.642 8.624 2.447 2.412 5.34 3.617 8.679 3.617 3.375 0 6.285-1.223 8.733-3.67.875-.839 1.561-1.714 2.061-2.626l-5.651-2.518a3.866 3.866 0 01-1.433 2.317c-.76.598-1.657.943-2.693 1.031v2.304h-1.74v-2.304c-1.661-.017-3.18-.615-4.554-1.794l2.063-2.089c.981.91 2.098 1.366 3.348 1.366.517 0 .96-.116 1.326-.349.366-.231.55-.615.55-1.151 0-.376-.135-.68-.402-.911l-1.447-.617-1.767-.804-2.384-1.044-7.661-3.427zm11.652-8.278c-3.41 0-6.295 1.206-8.652 3.616-.59.59-1.143 1.26-1.66 2.01l5.732 2.571a3.513 3.513 0 011.42-1.888c.695-.473 1.508-.737 2.437-.79V5.893h1.741v2.304c1.376.071 2.625.535 3.75 1.392L17.84 11.6c-.84-.59-1.697-.884-2.572-.884-.464 0-.88.09-1.245.267-.366.179-.55.483-.55.911 0 .125.045.25.134.375l1.902.858 1.313.59 2.41 1.07 7.687 3.429c.25-1.054.375-2.125.375-3.214 0-3.447-1.196-6.349-3.588-8.707-2.375-2.41-5.27-3.616-8.68-3.616z" fill="currentColor"/></svg></span><br>“Only connect!” is licensed under <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="license noopener">CC BY-NC 4.0</a>. You may share and adapt it for non-commercial purposes, as long as you give credit.</p>
   </div>
@@ -221,7 +224,7 @@ dialog::backdrop{background:rgba(2,20,32,.65)}
     <h2 id="helpTitle">How to Play</h2>
     <p>Find groups of four that share something in common. A group might include writers from the same movement, characters from a single book, related literary terms, and other curious or concealed patterns.</p>
     <ul>
-      <li>Pick four, then tap <b>Submit</b>. A red bookmark marks each pick.</li>
+      <li>Pick four, then tap <b>Submit</b>. A red bookmark indicates each pick.</li>
       <li>Get it right and the group is bound together with its category.</li>
       <li>You can make <b>four mistakes</b> before the game ends.</li>
       <li>Stuck? Tap a manicule <span class="mani-ico">☞︎</span> beside the board for a hint. Hints appear in a notebook below the board.</li>
@@ -244,13 +247,16 @@ dialog::backdrop{background:rgba(2,20,32,.65)}
     <h4>Statistics</h4>
     <div class="stats" id="statsRow"></div>
     <div id="shareBlock" hidden>
-      <h4>Share Your Results</h4>
-      <div id="sharePreview"></div>
+      <h4>Share with a Friend</h4>
+      <div id="sharePreview" role="button" tabindex="0" aria-label="Share your results" title="Share your results"></div>
       <div class="center"><button class="btn primary" id="shareBtn">Share</button></div>
     </div>
     <h4 id="nextHead">Next puzzle</h4>
     <p id="countdown"><span id="cdText"></span></p>
     <div class="center" style="gap:10px;flex-wrap:wrap"><button class="btn" id="archiveBtn">Past Games</button><button class="btn" id="futureBtn">Future Games</button></div>
+    <h4>Design a Puzzle</h4>
+    <p class="about-c" style="margin:0 0 10px">Have an idea for four groups of four? Create your own puzzle and it could appear in a future edition of “Only connect!”</p>
+    <div class="center"><button class="btn" id="designFromResults">Design a Puzzle</button></div>
   </div>
 </dialog>
 
@@ -615,8 +621,8 @@ async function share(){
   toastIn(ok ? 'Copied to clipboard!' : 'Select the text above to copy it');
 }
 function toastIn(text){
-  const b = $('#shareBtn'); const old = b.textContent;
-  b.textContent = text; setTimeout(() => b.textContent = old, 1800);
+  const b = $('#shareBtn');
+  b.textContent = text; clearTimeout(toastIn.t); toastIn.t = setTimeout(() => b.textContent = 'Share', 1800);
 }
 
 /* ---------- dialogs ---------- */
@@ -664,6 +670,7 @@ document.querySelectorAll('dialog').forEach(dlg => {
 $('#helpBtn').addEventListener('click', () => $('#helpDlg').showModal());
 $('#aboutBtn').addEventListener('click', () => $('#aboutDlg').showModal());
 $('#designBtn').addEventListener('click', () => $('#designDlg').showModal());
+$('#designFromResults').addEventListener('click', () => { $('#resultsDlg').close(); $('#designDlg').showModal(); });
 $('#statsBtn').addEventListener('click', () => state && openResults());
 function openArchive(){
   const list = $('#archiveList'); list.replaceChildren();
@@ -699,6 +706,8 @@ document.querySelectorAll('.soc').forEach(a => {
 });
 $('#archiveBtn').addEventListener('click', openArchive);
 $('#shareBtn').addEventListener('click', share);
+$('#sharePreview').addEventListener('click', share);
+$('#sharePreview').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); share(); } });
 els.results.addEventListener('click', openResults);
 els.submit.addEventListener('click', submit);
 document.querySelectorAll('.mani').forEach(b => b.addEventListener('click', () => giveHint(+b.dataset.k)));

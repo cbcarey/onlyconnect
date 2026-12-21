@@ -12,7 +12,7 @@ Each puzzle hides four groups of four among sixteen books. A group might include
 
 ## How to play
 
-- Pick four books, then tap **Submit**. A red bookmark marks each pick.
+- Pick four books, then tap **Submit**. A red bookmark indicates each pick.
 - Get it right and the group is bound together with its category.
 - You can make **four mistakes** before the game ends.
 - Stuck? Tap a manicule ☞ beside the board for a hint. Hints appear in a notebook below the board.
@@ -24,7 +24,7 @@ Each puzzle hides four groups of four among sixteen books. A group might include
 - Three hints per puzzle and “One away…” feedback
 - Statistics and streaks, saved in each player’s own browser
 - **Past Games** archive for catching up on missed puzzles
-- **Share** button: copies the game number, a literary fact or quotation, the banner, and a link (opens the share menu on phones, where the link shows as a preview card)
+- **Share** button (or click the share card): copies the game number, a literary fact or quotation, the banner, and a link (opens the share menu on phones, where the link shows as a preview card)
 - Link previews with a banner image when the address is posted on social media
 - Email sign-up for new-puzzle announcements
 - Light and dark themes, phone and desktop layouts, and reduced-motion support
@@ -97,15 +97,19 @@ Then open <http://localhost:8000>.
 
 ## Invitation
 
-To design a puzzle for “Only connect!”, test your ideas at [connectionsplus.io/create](https://connectionsplus.io/create). Create four groups of four that share something in common, then email your categories to craig.carey@usm.edu. I’d love to feature your puzzle in a future edition of “Only connect!”
+To design a puzzle for “Only connect!”, test your ideas at [connectionsplus.io/create](https://connectionsplus.io/create). Create four groups of four that share something in common, then email your categories to craig.carey@usm.edu. We’d love to feature your puzzle in a future edition of “Only connect!”
 
 ## Note to Teachers
 
-Puzzle design is a fun and engaging activity in the English classroom! It encourages students to discover and create different connections across authors, books, periods, genres, concepts, and other literary categories. It’s also a great way to review class material. “Live in fragments no longer.”
+“Only connect!” is a fun game to play in the classroom. Students love puzzles, and puzzle design is a creative way to review any class material. It encourages students to find and create different connections across authors, books, periods, genres, concepts, and other literary categories. It’s also a great way to kickstart critical thinking.
+
+*“Live in fragments no longer.”* — E.M. Forster
 
 ## Credits
 
 Designed and developed by **Dr. Craig Carey**, Associate Professor of English at The University of Southern Mississippi. Built with Claude Code.
+
+Playtested by members of [USM Game Studies](https://usmgamestudies.itch.io/), a student group sponsored by the [School of Humanities](https://www.usm.edu/humanities/index.php).
 
 - itch.io: [usmgamestudies.itch.io](https://usmgamestudies.itch.io/)
 - Instagram: [@usm.lit.games](https://www.instagram.com/usm.lit.games/)
