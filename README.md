@@ -299,7 +299,7 @@ To design a puzzle for “Only connect!”, test your ideas at [connectionsplus.
 
 ## Note to Teachers
 
-“Only connect!” is a fun game to play in the classroom. Students love puzzles, and puzzle design is a creative way to review any class material. It encourages students to find and create different connections across authors, books, periods, genres, concepts, and other literary categories. It’s also a great way to kickstart critical thinking.
+“Only connect!” is a fun game to play in the classroom and students love designing their own puzzles. It encourages them to discover and create different connections across authors, books, periods, genres, concepts, and other literary categories. It’s also a creative way to review class material and kickstart critical thinking.
 
 *“Live in fragments no longer.”* — E.M. Forster
 
