@@ -1,6 +1,6 @@
 # “Only connect!”
 
-**A literary puzzle and connection game.**
+**A literature-themed puzzle and matching game inspired by the New York Times game Connections.**
 Play it at **[cbcarey.github.io/onlyconnect](https://cbcarey.github.io/onlyconnect/)**
 
 > “Only connect! … Live in fragments no longer.”
@@ -24,7 +24,7 @@ Each puzzle hides four groups of four among sixteen books. A group might include
 - Three hints per puzzle and “One away…” feedback
 - Statistics and streaks, saved in each player’s own browser
 - **Past Games** archive for catching up on missed puzzles
-- **Share** button: copies the game number, a literary fact or quotation, and a link (opens the share menu on phones)
+- **Share** button: copies the game number, a literary fact or quotation, the banner, and a link (opens the share menu on phones, where the link shows as a preview card)
 - Link previews with a banner image when the address is posted on social media
 - Email sign-up for new-puzzle announcements
 - Light and dark themes, phone and desktop layouts, and reduced-motion support
@@ -36,8 +36,8 @@ Each puzzle hides four groups of four among sixteen books. A group might include
 | `index.html` | The whole game: layout, styles, and code |
 | `games.csv` | The puzzles, hints, and facts |
 | `favicon.png` | Browser tab icon |
-| `apple-touch-icon.png` | Home-screen icon, also shown with shared results |
-| `og-image.png` | 1200×630 banner shown in link previews |
+| `apple-touch-icon.png` | Home-screen icon |
+| `og-image.png` | 1200×630 banner shown in link previews and with shared results |
 
 There is no build step. The site is plain HTML served by GitHub Pages.
 
@@ -75,7 +75,7 @@ The settings are near the top of the script in `index.html`, under `CONFIG`:
 | `releaseDays` | Days new games appear: `0` = Sunday … `6` = Saturday (currently `[1, 3, 5]`) |
 | `maxMistakes` | Mistakes allowed per game |
 | `siteUrl` | The game’s public address, used in shared results |
-| `shareImage` | Picture shown with results and attached when sharing from a phone |
+| `shareImage` | Banner shown with results and in copied results. If you replace `og-image.png`, raise the `?v=` number here and in the `og:image` tag so apps load the new banner |
 | `social` | Links for the icons in the footer |
 | `subscribeUrl` | Google Apps Script web app that collects email sign-ups |
 
@@ -95,18 +95,21 @@ Then open <http://localhost:8000>.
 2. Go to **Settings → Pages**, choose **Deploy from a branch**, then select **main** and **/ (root)**.
 3. The site appears at `https://cbcarey.github.io/onlyconnect/` within a few minutes.
 
-## Make your own puzzle
+## Invitation
 
-Try out your ideas at [connectionsplus.io/create](https://connectionsplus.io/create). To share a puzzle, email your four groups of four to craig.carey@usm.edu. We’d love to feature your game in “Only connect!”
+To design a puzzle for “Only connect!”, test your ideas at [connectionsplus.io/create](https://connectionsplus.io/create). Create four groups of four that share something in common, then email your categories to craig.carey@usm.edu. I’d love to feature your puzzle in a future edition of “Only connect!”
 
-Designing a puzzle makes for a fun and engaging classroom activity! Students are encouraged to find patterns across different authors, texts, periods, genres, terms, and more.
+## Note to Teachers
+
+Puzzle design is a fun and engaging activity in the English classroom! It encourages students to discover and create different connections across authors, books, periods, genres, concepts, and other literary categories. It’s also a great way to review class material. “Live in fragments no longer.”
 
 ## Credits
 
-Designed by **Dr. Craig Carey**, Associate Professor of English at The University of Southern Mississippi. Built with Claude Code.
+Designed and developed by **Dr. Craig Carey**, Associate Professor of English at The University of Southern Mississippi. Built with Claude Code.
 
 - itch.io: [usmgamestudies.itch.io](https://usmgamestudies.itch.io/)
 - Instagram: [@usm.lit.games](https://www.instagram.com/usm.lit.games/)
+- GitHub: [cbcarey](https://github.com/cbcarey)
 
 ## License
 
