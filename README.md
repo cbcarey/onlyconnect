@@ -295,11 +295,11 @@ Then open <http://localhost:8000>.
 
 ## Invitation
 
-To design a puzzle for “Only connect!”, test your ideas at [connectionsplus.io/create](https://connectionsplus.io/create). Create four groups of four that share something in common, then email your categories to craig.carey@usm.edu. We’d love to feature your puzzle in a future edition of “Only connect!”
+To design a puzzle for “Only connect!”, test your ideas at [connectionsplus.io/create](https://connectionsplus.io/create). Create four groups of four that share something in common, then email your categories to craig.carey@usm.edu. We’d love to feature your puzzle in a future release!
 
 ## Note to Teachers
 
-“Only connect!” is a fun game to play in the classroom and students love designing their own puzzles. It encourages them to discover and create different connections across authors, books, periods, genres, concepts, and other literary categories. It’s also a creative way to review class material and kickstart critical thinking.
+“Only connect!” is a fun game to play in the classroom, and students love designing their own puzzles. It encourages them to discover and create different connections across authors, books, periods, genres, concepts, and other literary categories. It’s also a creative way to review class material and kickstart critical thinking.
 
 *“Live in fragments no longer.”* — E.M. Forster
 
