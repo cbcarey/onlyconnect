@@ -27,7 +27,24 @@ Each puzzle hides four groups of four among sixteen books. A group might include
 - **Share** button (or click the share card): copies the game number, a literary fact or quotation, the banner, and a link (opens the share menu on phones, where the link shows as a preview card)
 - Link previews with a banner image when the address is posted on social media
 - Email sign-up for new-puzzle announcements
-- Light and dark themes, phone and desktop layouts, and reduced-motion support
+- Seven looks to choose from (the **Aa** button), with Bookcloth as the default
+- Phone and desktop layouts, and reduced-motion support
+
+## Themes
+
+Players can change how the game looks with the **Aa** button in the header. Their choice is saved in their own browser.
+
+| Theme | Look |
+|---|---|
+| **Bookcloth** (default) | Navy cloth covers, gilt rules and a red ribbon; follows the device’s dark mode |
+| **Annotation** | A well-read page with pencil notes in the margins |
+| **Paperback** | Mid-century paperback covers on a duck-egg shelf |
+| **Cyanotype** | A blue-and-white sun print |
+| **Tristram Shandy** | Sterne’s black page, his dashes and a wandering line through your picks |
+| **Playbill** | A Victorian wood-type theatre poster |
+| **De Stijl** | Mondrian’s black grid; picks fill in red, yellow, blue, then black |
+
+Each theme is one `<style data-theme="…">` block near the top of `index.html`; only the chosen one is switched on. The list of themes, their fonts and their browser-bar colors are in `OC_THEMES` just below those blocks, and the wording that changes with the theme (the game number and the How to Play line about picks) is in the theme section at the end of the script.
 
 ## Files
 
