@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>“Only connect!”</title>
-<meta name="description" content="A literature-themed puzzle and matching game inspired by the New York Times game Connections. New puzzles every Monday, Wednesday, and Friday.">
+<meta name="description" content="A literature-themed puzzle and matching game inspired by the New York Times game Connections. New puzzles every Monday through Friday.">
 <meta name="theme-color" content="#13324a">
 <link rel="canonical" href="https://cbcarey.github.io/onlyconnect/">
 <!-- Link previews (Facebook, X, Bluesky, Threads, iMessage, Slack, Discord) -->
@@ -12,8 +12,8 @@
 <meta property="og:url" content="https://cbcarey.github.io/onlyconnect/">
 <meta property="og:site_name" content="“Only connect!”">
 <meta property="og:title" content="“Only connect!” A literature-themed puzzle and matching game">
-<meta property="og:description" content="A literature-themed puzzle and matching game inspired by the New York Times game Connections. New puzzles every Monday, Wednesday, and Friday.">
-<meta property="og:image" content="https://cbcarey.github.io/onlyconnect/og-image.png?v=6">
+<meta property="og:description" content="A literature-themed puzzle and matching game inspired by the New York Times game Connections. New puzzles every Monday through Friday.">
+<meta property="og:image" content="https://cbcarey.github.io/onlyconnect/og-image.png?v=7">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="“Only connect!” book icon with a red bookmark, and the words A literature-themed puzzle and matching game">
@@ -899,7 +899,7 @@ html,body{background:var(--cy)}
 #board .tile{border-color:var(--rule)}
 
 /* solved groups: a four-step exposure wedge, densest to lightest */
-.solved h3{color:var(--cy)}
+.solved h3{color:var(--cy);line-height:1.6;background-image:linear-gradient(179deg,transparent 0 8%,var(--hl) 8% 95%,transparent 95%)}   /* tall enough to hold the whole blue name */
 .c0{--hl:rgba(241,244,246,.97)}.c1{--hl:rgba(241,244,246,.86)}.c2{--hl:rgba(241,244,246,.76)}.c3{--hl:rgba(241,244,246,.68)}
 .solved h3{text-shadow:none}
 
@@ -1048,7 +1048,7 @@ dialog::backdrop{background:rgba(2,20,32,.65)}
 @keyframes pop{from{transform:scale(.94);opacity:0}to{transform:scale(1);opacity:1}}
 @keyframes bounce{0%,100%{transform:none}35%{transform:translateY(-16px)}65%{transform:translateY(-3px)}}
 @keyframes shake{0%,100%{transform:none}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition:none!important}}
 /* B — Tristram Shandy (1759–67): Sterne's black page, his dashes and his
    squiggly plot-lines. The board opens as a plain grid of titles,
    and your picks are joined by a line drawn in tildes. */
@@ -1254,7 +1254,7 @@ dialog::backdrop{background:rgba(2,20,32,.65)}
 @keyframes pop{from{transform:scale(.94);opacity:0}to{transform:scale(1);opacity:1}}
 @keyframes bounce{0%,100%{transform:none}35%{transform:translateY(-16px)}65%{transform:translateY(-3px)}}
 @keyframes shake{0%,100%{transform:none}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition:none!important}}
 /* D — Victorian wood-type playbill. Every title in its own face, swelled
    to fill its measure; rules and ornaments are all set from type. */
 :root{--paper:#e8e6df;--blk:#16130f;--verm:#d2361e;--page:var(--paper);--page2:#dcd9d0;--ink:var(--blk);--muted:#5d564c;--line:var(--blk);--cover:var(--paper);--btn:var(--blk);--btnink:var(--paper);--disp:'Ultra',serif;--bw:100%!important}
@@ -1345,7 +1345,7 @@ dialog{border:3px double var(--blk);border-radius:0;background:var(--paper)}
 .m1::after{content:"No. 1"}
 .titlepage{text-align:center;padding:0 10px}
 .epigraph .by::before{content:"— "}
-#gameLabel .diff::before{content:" · A "}#gameLabel .diff::after{content:" Entertainment"}#gameLabel .tag::before{content:" · "}
+#gameLabel .diff::before{content:" · A "}#gameLabel .diff[data-level="1"]::before{content:" · An "}#gameLabel .diff::after{content:" Entertainment"}#gameLabel .tag::before{content:" · "}
 
 </style>
 <style data-theme="destijl" media="not all">
@@ -1463,7 +1463,7 @@ dialog::backdrop{background:rgba(2,20,32,.65)}
 @keyframes pop{from{transform:scale(.94);opacity:0}to{transform:scale(1);opacity:1}}
 @keyframes bounce{0%,100%{transform:none}35%{transform:translateY(-16px)}65%{transform:translateY(-3px)}}
 @keyframes shake{0%,100%{transform:none}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition:none!important}}
 /* E — De Stijl. Only horizontals and verticals, black bars, white fields,
    primary colors. One typeface (Didact Gothic, a primer face) at one size. */
 :root{--wht:#f7f7f4;--blk:#000;--red:#e1261c;--yel:#ffd200;--blu:#1747a6;--page:var(--wht);--page2:#e9e9e4;--ink:var(--blk);--muted:#333;--line:var(--blk);--cover:var(--wht);--btn:var(--blk);--btnink:var(--wht);--disp:'Didact Gothic',sans-serif;--bw:100%!important;--fs:16px}
@@ -1603,6 +1603,12 @@ html:not(.pinned,[data-theme="destijl"]) #controls{background:none}
 <style id="fitFixes">
 /* the mistakes line goes away when the game is over, in every theme */
 #mistakes[hidden]{display:none!important}
+/* results window: the row of books, the sentence and the streak, in every theme */
+#sharePreview .g{display:block;font:1.3rem/1.25 "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif!important;letter-spacing:0!important;word-spacing:0!important;margin:0 0 8px}
+#sharePreview .k{display:block;font-size:1rem;line-height:1.3;margin:0 0 8px}
+#sharePreview .k[hidden]{display:none}
+html[data-theme="shandy"] #sharePreview .k{font-family:'IM Fell English',Georgia,serif}
+html[data-theme="playbill"] #sharePreview .k{font-family:'Abril Fatface',Georgia,serif}
 /* Playbill: very long words, and enlarged text (sizes are unchanged at the normal text size) */
 html[data-theme="playbill"] #board .label.slim{font-family:'Abril Fatface',serif;text-transform:none;font-style:normal}
 html[data-theme="playbill"] h1{font-size:clamp(min(2.4rem,12vw),11.5vw,5.4rem)}
@@ -1615,6 +1621,22 @@ html[data-theme="playbill"] .example div{font-size:min(.95rem,max(15.2px,3.9vw))
 html[data-theme="playbill"] .example div:nth-child(4){font-size:min(.8rem,max(12.8px,3.3vw))}
 html[data-theme="playbill"] .dlg :is(a,button,p,li,small){overflow-wrap:anywhere;min-width:0;max-width:100%}
 html[data-theme="playbill"] .stats b{font-size:min(2rem,max(32px,9vw))}
+
+/* The title and the row of round buttons share one line: keep them from touching on large and very small phones */
+@media (min-width:421px) and (max-width:539px) and (orientation:portrait){
+  html:is([data-theme="bookcloth"],[data-theme="paperback"]) .hbtns{gap:4px}
+  html:is([data-theme="bookcloth"],[data-theme="paperback"]) .icon-btn{width:33px;height:33px;font-size:.95rem}
+  html[data-theme="bookcloth"] h1{font-size:1.38rem}
+  html[data-theme="paperback"] h1{font-size:1.6rem}
+}
+@media (min-width:375px) and (max-width:420px){html[data-theme="paperback"] h1{font-size:min(5.7vw,1.5rem)}}
+@media (max-width:345px){
+  html:is([data-theme="bookcloth"],[data-theme="annotation"],[data-theme="cyanotype"],[data-theme="paperback"]) .hbtns{gap:2px}
+  html:is([data-theme="bookcloth"],[data-theme="annotation"],[data-theme="cyanotype"],[data-theme="paperback"]) .icon-btn{width:26px;height:26px}
+  html[data-theme="bookcloth"] h1{font-size:.95rem}
+  html:is([data-theme="annotation"],[data-theme="cyanotype"]) h1{font-size:1.05rem}
+  html[data-theme="paperback"] h1{font-size:1.1rem}
+}
 
 /* A phone held sideways: the board on the right, everything else beside it */
 @media (orientation:landscape) and (max-height:480px) and (max-width:999px){
@@ -1653,7 +1675,9 @@ html[data-theme="playbill"] .stats b{font-size:min(2rem,max(32px,9vw))}
   html:is([data-theme="annotation"],[data-theme="cyanotype"]) .app{margin-top:0;margin-bottom:0;min-height:100%}
   html:is([data-theme="annotation"],[data-theme="cyanotype"]) header{padding:8px 0 6px}
   html:is([data-theme="annotation"],[data-theme="cyanotype"]) #gameLabel{margin-bottom:4px}
-  html:is([data-theme="annotation"],[data-theme="cyanotype"]) #gameLabel .gnum{font-size:26px}
+  html:is([data-theme="annotation"],[data-theme="cyanotype"]) #gameLabel{margin-bottom:0}
+  html:is([data-theme="annotation"],[data-theme="cyanotype"]) #gameLabel .gnum{font-size:22px}
+  html:is([data-theme="annotation"],[data-theme="cyanotype"]) #prompt{margin:0}
   html[data-theme="cyanotype"] .app::before{inset:0 -26px}
 
   html[data-theme="paperback"] header{padding:9px 0 8px}
@@ -1736,6 +1760,149 @@ html[data-theme="playbill"] .stats b{font-size:min(2rem,max(32px,9vw))}
   html[data-theme="destijl"] .icon-btn{width:22px;height:24px}
   html[data-theme="destijl"] .hbtns{gap:2px;padding:4px}
 }
+
+/* the page shown until launch day: the flyer's stack of books */
+#landing{box-sizing:border-box;width:100%;max-width:36rem;margin:18px auto 30px;padding:0 6px;text-align:center;font-size:1.08rem;line-height:1.4}
+#landing[hidden],#statsBtn[hidden],html:not([data-theme="destijl"]) .app:has(#landing:not([hidden])) #gameLabel{display:none}
+/* before launch the quotation stands alone, with equal space above and below */
+@media not all and (orientation:landscape) and (max-height:480px) and (max-width:999px){
+  html[data-theme="bookcloth"] .app:has(#landing:not([hidden])) .titlepage,html[data-theme="paperback"] .app:has(#landing:not([hidden])) .titlepage{padding-top:26px;padding-bottom:7px}
+  html[data-theme="annotation"] .app:has(#landing:not([hidden])) .titlepage,html[data-theme="cyanotype"] .app:has(#landing:not([hidden])) .titlepage{padding-top:24px;padding-bottom:8px}
+  html[data-theme="shandy"] .app:has(#landing:not([hidden])) .titlepage{padding-top:2px;padding-bottom:8px}
+  html[data-theme="playbill"] .app:has(#landing:not([hidden])) .titlepage{padding-top:20px;padding-bottom:2px}
+}
+@media (orientation:landscape) and (max-height:480px) and (max-width:999px){
+  html[data-theme="bookcloth"] .app:has(#landing:not([hidden])) .titlepage,html[data-theme="shandy"] .app:has(#landing:not([hidden])) .titlepage{padding-bottom:8px}
+  html[data-theme="annotation"] .app:has(#landing:not([hidden])) .titlepage,html[data-theme="cyanotype"] .app:has(#landing:not([hidden])) .titlepage,html[data-theme="paperback"] .app:has(#landing:not([hidden])) .titlepage,html[data-theme="playbill"] .app:has(#landing:not([hidden])) .titlepage{padding-top:8px;padding-bottom:6px}
+}
+#landing .art svg{display:block;width:min(100%,56vh);height:auto;margin:0 auto}
+#landing .say{padding:12px 0 0}
+#landing p{margin:0 0 .7em}
+#landing p,#landAnswer{text-wrap:balance}
+html[data-theme="destijl"] #landing svg text{letter-spacing:0}
+#landing .center{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:1em 0 0}
+#landing .btn{flex:0 1 auto}
+#landing .btn[hidden]{display:none}
+#landAnswer{display:inline-block;margin:1.3em 0 0;padding:8px 12px;border:0;background:none;color:inherit;font:inherit;font-size:.92rem;cursor:pointer;transform:rotate(180deg);transition:transform .6s}
+#landAnswer[aria-pressed="true"]{transform:none}
+html[data-theme="destijl"] #landing .btn:not(.primary){box-shadow:inset 0 0 0 3px var(--blk)}
+@media (min-width:1000px) and (hover:hover) and (pointer:fine){
+  html:is([data-theme="annotation"],[data-theme="cyanotype"]) #landing{grid-column:2;grid-row:1/6;align-self:center;width:auto;margin:34px 44px}
+}
+@media (orientation:landscape) and (max-height:480px) and (max-width:999px){
+  html[data-theme] #landing{display:contents;font-size:15px;line-height:1.3}
+  html[data-theme] #landing .art{grid-column:5;grid-row:1/9;align-self:center;min-width:0;padding:8px 6px}
+  html[data-theme] #landing .art svg{width:min(100%,104vh)}
+  html[data-theme] #landing .say{grid-column:1/4;grid-row:3/9;min-width:0;padding:8px 6px;text-align:center;font-size:15px;line-height:1.3}
+  html[data-theme] #landing .btn{min-height:0;padding:9px 12px;font-size:14px}
+  html[data-theme] #landing .center{gap:8px;margin-top:.6em}
+  html[data-theme] #landAnswer{margin-top:.6em;font-size:13px}
+  html[data-theme] .app:has(#landing:not([hidden])) .epigraph{white-space:normal}
+  html[data-theme="destijl"] #landing :is(.art,.say){background:var(--wht);border:solid var(--blk);border-width:8px 8px 0}
+  html[data-theme] #landing[hidden]{display:none}
+}
+</style>
+<style id="librarian">
+/* Ask the Librarian: a fourth control beside the hints, wearing each theme's hint style, with a desk bell */
+#playArea .mani.ask{grid-column:1/-1;justify-self:center;width:auto;padding:0 20px;white-space:nowrap}
+#playArea .mani[hidden],#facts[hidden],#controls .btn[hidden]{display:none!important}
+.mani.ask::after{content:"Ask the Librarian"}
+#playArea .mani.ask::before{content:"";display:inline-block;flex:none;width:20px;height:20px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M10.4 3h3.2a1 1 0 0 1 0 2h-.6v1.1A8.5 8.5 0 0 1 20.5 14.5V16h-17v-1.5A8.5 8.5 0 0 1 11 6.1V5h-.6a1 1 0 0 1 0-2zM2 17.5h20V20H2z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M10.4 3h3.2a1 1 0 0 1 0 2h-.6v1.1A8.5 8.5 0 0 1 20.5 14.5V16h-17v-1.5A8.5 8.5 0 0 1 11 6.1V5h-.6a1 1 0 0 1 0-2zM2 17.5h20V20H2z'/%3E%3C/svg%3E") center/contain no-repeat}
+/* The card catalogue: three drawers, each opening into an index card */
+#askDlg{--dw:#13324a;--de:#0b2335;--lb:#fbf7ee;--li:#10283a;--pl:#c9a54c;--cd:#fbf7ee;--ci:#10283a;--cr:#c0182a;--ce:#cfc6b0;--tf:700 1.12rem/1.2 var(--serif);--nf:500 1.05rem/1.35 var(--serif)}
+#drawers{display:grid;gap:10px;margin:16px 0 0}
+.drawer{box-sizing:border-box;width:100%;min-height:98px;margin:0;border-radius:3px;text-align:center}
+button.drawer{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:12px 14px;background:var(--dw);border:1px solid var(--de);box-shadow:inset 0 0 0 4px var(--dw),inset 0 0 0 5px var(--de);cursor:pointer;color:var(--li)}
+.drawer .lab{max-width:100%;box-sizing:border-box;padding:6px 14px;background:var(--lb);color:var(--li);border:1px solid var(--pl);font:var(--tf);overflow-wrap:anywhere;text-wrap:balance}
+.drawer .pull{width:38px;height:13px;border-radius:0 0 19px 19px;background:var(--pl);transition:transform .15s}
+button.drawer:hover .pull{transform:translateY(3px)}
+div.drawer{position:relative;padding:10px 16px 26px;background:var(--cd);color:var(--ci);border:1px solid var(--ce);animation:pullCard .32s ease-out}
+div.drawer::after{content:"";position:absolute;left:50%;bottom:7px;width:11px;height:11px;margin-left:-6px;border-radius:50%;border:1px solid var(--ce);box-sizing:border-box;background:var(--page,transparent)}
+#askDlg div.drawer p{margin:0;overflow-wrap:break-word;text-wrap:pretty}
+#askDlg .ct{padding-bottom:6px;margin-bottom:7px!important;border-bottom:1px solid var(--cr);font:var(--tf)}
+#askDlg .cn{font:var(--nf)}
+@keyframes pullCard{from{transform:translateY(16px);clip-path:inset(0 0 55% 0)}to{transform:none;clip-path:inset(0 0 0 0)}}
+@media (prefers-reduced-motion:reduce){div.drawer{animation:none}.drawer .pull{transition:none}}
+.askEnd{display:flex;align-items:center;justify-content:center;min-height:50px;margin-top:14px}
+.askEnd p{margin:0!important}.askEnd [hidden]{display:none!important}
+#askDlg .aside{text-align:center}
+html:is([data-theme="annotation"],[data-theme="cyanotype"]) #askDlg{--dw:var(--paper2);--de:var(--ink2);--lb:var(--paper);--li:var(--ink);--pl:var(--ink2);--cd:var(--paper);--ci:var(--ink);--cr:var(--redpencil);--ce:var(--ink2);--page:var(--desk);--tf:400 1.08rem/1.25 var(--book);--nf:400 1.3rem/1.25 var(--hand)}
+html[data-theme="paperback"] #askDlg{--dw:var(--band);--de:#000;--lb:var(--cover);--li:var(--ink);--pl:var(--tomato);--cd:#fffaf0;--ci:var(--ink);--cr:var(--tomato);--ce:var(--band);--page:var(--cover);--tf:700 1.12rem/1.2 var(--cond);--nf:400 1rem/1.4 var(--sans)}
+html[data-theme="shandy"] #askDlg{--dw:#000;--de:var(--muted);--lb:#000;--li:var(--ink);--pl:var(--ink);--cd:var(--ink);--ci:#000;--cr:#000;--ce:var(--ink);--page:#000;--tf:400 1.2rem/1.2 var(--fell);--nf:italic 400 1.15rem/1.3 var(--fell)}
+html[data-theme="playbill"] #askDlg{--dw:var(--blk);--de:var(--blk);--lb:#efece4;--li:var(--blk);--pl:var(--verm);--cd:transparent;--ci:var(--blk);--cr:var(--verm);--ce:var(--blk);--page:var(--blk);--tf:400 1.15rem/1.2 'Rye',serif;--nf:400 1rem/1.4 'Abril Fatface',serif}
+html[data-theme="playbill"] div.drawer{border:3px double var(--blk)}
+html[data-theme="destijl"] #askDlg{--dw:#1746a8;--de:var(--blk);--lb:var(--wht);--li:var(--blk);--pl:var(--wht);--cd:var(--wht);--ci:var(--blk);--cr:var(--blk);--ce:var(--blk);--page:var(--blk);--tf:400 1.05rem/1.25 var(--disp);--nf:400 1rem/1.4 var(--disp)}
+html[data-theme="destijl"] .drawer{border-radius:0;border:3px solid var(--blk);box-shadow:none}
+html[data-theme="destijl"] .drawer .pull{border-radius:0;height:8px}
+html[data-theme="destijl"] .drawer:nth-child(2){--dw:#ffd200;--pl:var(--blk)}
+html[data-theme="destijl"] .drawer:nth-child(3){--dw:#e0261b}
+html[data-theme="destijl"] .drawer .lab{border:0}
+html[data-theme="destijl"] #askDlg .aside{color:var(--wht)}
+html[data-theme="paperback"] #playArea .mani.ask{margin-top:8px}
+html[data-theme="destijl"] #playArea .mani.ask{justify-self:stretch;justify-content:center;margin-top:10px}
+/* The puzzle's three facts, under the finished shelves */
+#facts{grid-column:1/-1;box-sizing:border-box;width:100%;margin:18px 0 6px;animation:factsIn .6s ease-out}
+#facts h3{margin:0 0 10px;text-align:center;font:italic 700 1.1rem/1.2 var(--serif)}
+#facts p{margin:0;padding:10px 0;text-align:center;text-wrap:pretty;overflow-wrap:break-word}
+@keyframes factsIn{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){#facts{animation:none}}
+
+html[data-theme="bookcloth"] #facts{padding:16px 20px 8px;background:#fbf7ee;color:#10283a;border-top:2px solid #c9a54c;border-bottom:2px solid #c9a54c}
+html[data-theme="bookcloth"] #facts p{font:500 1.05rem/1.45 var(--serif)}
+html[data-theme="bookcloth"] #facts p+p{border-top:1px solid rgba(16,40,58,.18)}
+
+html:is([data-theme="annotation"],[data-theme="cyanotype"]) #facts{padding:14px 6px 4px;border-top:1px solid var(--ink2);border-bottom:1px solid var(--ink2)}
+html:is([data-theme="annotation"],[data-theme="cyanotype"]) #facts h3{font:400 1.5rem/1.2 var(--hand)}
+html:is([data-theme="annotation"],[data-theme="cyanotype"]) #facts p{font:400 .98rem/1.55 var(--book)}
+html:is([data-theme="annotation"],[data-theme="cyanotype"]) #facts p+p{border-top:1px solid var(--rule)}
+
+html[data-theme="paperback"] #facts{padding:14px 18px 8px;background:var(--cover);border-top:6px solid var(--band);border-radius:2px;box-shadow:0 6px 12px -8px rgba(0,0,0,.55)}
+html[data-theme="paperback"] #facts h3{font:700 1.15rem/1.2 var(--cond);color:var(--tomato-dk)}
+html[data-theme="paperback"] #facts p{font:400 1rem/1.5 var(--sans);color:var(--ink)}
+html[data-theme="paperback"] #facts p+p{border-top:1px solid rgba(37,41,42,.2)}
+
+/* Tristram Shandy: the facts hang in a ruled margin beside the period's note
+   marks, under one of the wandering plot lines Sterne drew in Volume VI */
+html[data-theme="shandy"] #facts{max-width:540px;margin:14px auto 10px;padding:6px 14px 6px 0;color:var(--ink)}
+html[data-theme="shandy"] #facts h3{margin:0 0 14px;padding-left:14px;font:italic 400 1.7rem/1.1 var(--fell);color:var(--ink)}
+html[data-theme="shandy"] #facts h3::after{content:"";display:block;width:min(260px,86%);height:36px;margin:6px auto 0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 36'%3E%3Cpath d='M2 24H52c12 0 12-13 21-13s8 20 18 20 11-15 22-15c20 0 27 13 17 15s-9-25 9-24c17 1 14 17 29 17h26l4-10 5 17 5-14 4 7h44' fill='none' stroke='%239a968e' stroke-width='1.5' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat}
+html[data-theme="shandy"] #factList{position:relative}
+html[data-theme="shandy"] #factList::before{content:"";position:absolute;left:48px;top:2px;bottom:4px;border-left:1px solid var(--muted)}
+html[data-theme="shandy"] #facts p{position:relative;padding:7px 0 9px 64px;text-align:left;font:400 1.14rem/1.42 var(--fell);color:var(--ink)}
+html[data-theme="shandy"] #facts p::before{content:"*";position:absolute;left:0;top:7px;width:48px;text-align:center;font:400 1.4rem/1.2 var(--fell);color:var(--muted)}
+html[data-theme="shandy"] #facts p:nth-child(2)::before{content:"†"}
+html[data-theme="shandy"] #facts p:nth-child(3)::before{content:"‡"}
+
+html[data-theme="playbill"] #facts{padding:14px 16px 6px;border:3px double var(--blk)}
+html[data-theme="playbill"] #facts h3{font:400 1.35rem/1.2 'Rye',serif;color:var(--verm)}
+html[data-theme="playbill"] #facts p{font:400 1.05rem/1.45 'Abril Fatface',serif}
+html[data-theme="playbill"] #facts p+p{border-top:1px dotted var(--blk)}
+
+html[data-theme="destijl"] #facts{margin:0;padding:10px 0 0;background:var(--blk);color:var(--wht)}
+html[data-theme="destijl"] #facts h3{margin:0;padding:4px 4px 10px;text-align:left;text-transform:uppercase;font:400 var(--fs)/1.3 var(--disp)}
+html[data-theme="destijl"] #facts p{padding:14px;text-align:left;background:var(--wht);color:var(--blk);font:400 var(--fs)/1.5 var(--disp)}
+html[data-theme="destijl"] #facts p+p{margin-top:10px}
+
+/* wide screens: Bookcloth and Paperback keep their hints in the left margin, so the bell joins the stack there */
+@media (min-width:1000px) and (hover:hover) and (pointer:fine){
+  html:is([data-theme="bookcloth"],[data-theme="paperback"]) #playArea .mani.ask{width:164px;padding:0 6px;top:148px;margin:0}
+  html[data-theme="paperback"] #playArea .mani.ask{top:150px}
+  html[data-theme="bookcloth"] #notebook{top:244px}
+  html[data-theme="paperback"] #notebook{--nw:min(196px,calc(50vw - var(--bw) / 2 - 34px));top:268px;width:var(--nw);left:calc(50% - var(--bw) / 2 - 18px - var(--nw))}
+  html[data-theme="paperback"]{--ext:6px}
+  html[data-theme="paperback"] :is(#mistakes,#controls){width:var(--bw);margin-left:auto;margin-right:auto}
+}
+/* the two-page spread: the buttons sit still on the page, so they need no backing */
+@media (min-width:1000px) and (hover:hover) and (pointer:fine){
+  html.pinned:is([data-theme="annotation"],[data-theme="cyanotype"]) #controls{background:none;box-shadow:none}
+  html.pinned:is([data-theme="annotation"],[data-theme="cyanotype"]) #mistakes::before{content:none}
+}
+/* a phone held sideways */
+@media (orientation:landscape) and (max-height:480px) and (max-width:999px){
+  html[data-theme] #playArea .mani.ask{grid-row:5;grid-column:1/4;height:34px;padding:0 10px}
+  html[data-theme] #facts{grid-row:5;grid-column:1/4;margin:6px 0}
+  html[data-theme="destijl"] #facts{padding-left:8px}
+}
 </style>
 <script>
 (function(){
@@ -1785,6 +1952,21 @@ html[data-theme="playbill"] .stats b{font-size:min(2rem,max(32px,9vw))}
     <p id="gameLabel">Loading…</p>
   </div>
 
+  <section id="landing" aria-labelledby="landTitle" hidden>
+    <h2 class="sr" id="landTitle"></h2>
+    <p class="sr">What connects these four books? Of Mice and Men, Things Fall Apart, I Know Why the Caged Bird Sings, and A Raisin in the Sun.</p>
+    <div class="art"><svg viewBox="44 186 550 508" aria-hidden="true" focusable="false"><defs><pattern id="lb-cloth" width="3" height="3" patternUnits="userSpaceOnUse"><path d="M0 .5H3M.5 0V3" stroke="#fff" stroke-width=".35" opacity=".08"/><path d="M0 2H3M2 0V3" stroke="#000" stroke-width=".35" opacity=".08"/></pattern><linearGradient id="lb-round" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".2"/><stop offset=".16" stop-color="#fff" stop-opacity=".12"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".26"/></linearGradient><linearGradient id="lb-silk" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".22"/><stop offset=".25" stop-color="#fff" stop-opacity=".12"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".2"/></linearGradient></defs><path d="M50 189H580" stroke="currentColor" stroke-width="2"/><g ><rect x="125" y="306" width="336" height="50" rx="2.5" fill="#3f88c5"/><rect x="125" y="306" width="336" height="50" rx="2.5" fill="#000" opacity=".28"/><rect x="128" y="308.6" width="330" height="44.8" rx="4" fill="#3f88c5"/><rect x="128" y="308.6" width="330" height="44.8" rx="4" fill="url(#lb-cloth)"/><rect x="128" y="308.6" width="330" height="44.8" rx="4" fill="url(#lb-round)"/><path d="M141 308.6V353.4" stroke="#fbf7ee" stroke-width="1.6"/><path d="M145.5 308.6V353.4" stroke="#fbf7ee" stroke-width="0.7"/><path d="M440.5 308.6V353.4" stroke="#fbf7ee" stroke-width="0.7"/><path d="M445 308.6V353.4" stroke="#fbf7ee" stroke-width="1.6"/><text x="191" y="341" style="font:italic 400 31px 'IM Fell English'!important" fill="#fff">Of Mice and Men</text><path d="M402 353.4v-11a9.500 9.500 0 0 1 19 0v11z" fill="#0b2335"/><path d="M412 350.5c7 1 9-3 14-3s8-3 7-8-7-4-6 0" fill="none" stroke="#f3d9cb" stroke-width="1.900" stroke-linecap="round"/></g><g ><rect x="69" y="414" width="502" height="76" rx="2.5" fill="#136f63"/><rect x="69" y="414" width="502" height="76" rx="2.5" fill="#000" opacity=".28"/><rect x="72" y="416.6" width="496" height="70.8" rx="4" fill="#136f63"/><rect x="72" y="416.6" width="496" height="70.8" rx="4" fill="url(#lb-cloth)"/><rect x="72" y="416.6" width="496" height="70.8" rx="4" fill="url(#lb-round)"/><path d="M85 416.6V487.4" stroke="#d9b75c" stroke-width="1.6"/><path d="M89.5 416.6V487.4" stroke="#d9b75c" stroke-width="0.7"/><path d="M550.5 416.6V487.4" stroke="#d9b75c" stroke-width="0.7"/><path d="M555 416.6V487.4" stroke="#d9b75c" stroke-width="1.6"/><path d="M355 416.6V487.4" stroke="#d9b75c" stroke-width="1.500" opacity=".6"/><path d="M367 416.6V487.4" stroke="#d9b75c" stroke-width="1.500" opacity=".6"/><path d="M379 416.6V487.4" stroke="#d9b75c" stroke-width="1.500" opacity=".6"/><path d="M391 416.6V487.4" stroke="#d9b75c" stroke-width="1.500" opacity=".6"/><path d="M403 416.6V487.4" stroke="#d9b75c" stroke-width="1.500" opacity=".6"/><path d="M415 416.6V487.4" stroke="#d9b75c" stroke-width="1.500" opacity=".6"/><path d="M427 416.6V487.4" stroke="#d9b75c" stroke-width="1.500" opacity=".6"/><path d="M439 416.6V487.4" stroke="#d9b75c" stroke-width="1.500" opacity=".6"/><path d="M451 416.6V487.4" stroke="#d9b75c" stroke-width="1.500" opacity=".6"/><path d="M463 416.6V487.4" stroke="#d9b75c" stroke-width="1.500" opacity=".6"/><path d="M475 416.6V487.4" stroke="#d9b75c" stroke-width="1.500" opacity=".6"/><text x="191" y="460" textLength="345" style="font:400 24px 'Abril Fatface'!important" fill="#fbf7ee">I Know Why the Caged Bird Sings</text></g><g ><rect x="47" y="546" width="536" height="104" rx="2.5" fill="#13324a"/><rect x="47" y="546" width="536" height="104" rx="2.5" fill="#000" opacity=".28"/><rect x="50" y="548.6" width="530" height="98.8" rx="4" fill="#13324a"/><rect x="50" y="548.6" width="530" height="98.8" rx="4" fill="url(#lb-cloth)"/><rect x="50" y="548.6" width="530" height="98.8" rx="4" fill="url(#lb-round)"/><path d="M63 548.6V647.4" stroke="#d9b75c" stroke-width="1.6"/><path d="M67.5 548.6V647.4" stroke="#d9b75c" stroke-width="0.7"/><path d="M562.5 548.6V647.4" stroke="#d9b75c" stroke-width="0.7"/><path d="M567 548.6V647.4" stroke="#d9b75c" stroke-width="1.6"/><text x="191" y="580" style="font:italic 500 19px Alegreya!important" fill="#ecd07f">Game #1 arrives</text><text id="landDay" x="189" y="623" style="font:800 41px Alegreya!important;letter-spacing:-.4px!important" fill="#fbf7ee"></text></g><rect x="150" y="189" width="27" height="170" fill="#c0182a"/><rect x="150" y="189" width="27" height="170" fill="url(#lb-silk)"/><rect x="150" y="411" width="27" height="82" fill="#c0182a"/><rect x="150" y="411" width="27" height="82" fill="url(#lb-silk)"/><path d="M150 543H177V692L163.5 678 150 692z" fill="#c0182a"/><path d="M150 543H177V692L163.5 678 150 692z" fill="url(#lb-silk)"/><g transform=""><clipPath id="lb-p1"><path d="M80 354H329l-5 9 6 8-8 10 7 9-6 11 5 9-3 8H80z"/></clipPath><path d="M300 357H331l-3 11 5 9-6 9 6 10-7 10 5 8H300z" fill="#efe6d0" stroke="#cdbf9c" stroke-width=".5"/><g clip-path="url(#lb-p1)"><g ><rect x="85" y="356" width="480" height="58" rx="2.5" fill="#17405f"/><rect x="85" y="356" width="480" height="58" rx="2.5" fill="#000" opacity=".28"/><rect x="88" y="358.6" width="474" height="52.8" rx="4" fill="#17405f"/><rect x="88" y="358.6" width="474" height="52.8" rx="4" fill="url(#lb-cloth)"/><rect x="88" y="358.6" width="474" height="52.8" rx="4" fill="url(#lb-round)"/></g><path d="M101 358.6V411.4" stroke="#d9b75c" stroke-width="1.6"/><path d="M105.5 358.6V411.4" stroke="#d9b75c" stroke-width="0.7"/><path d="M770.5 358.6V411.4" stroke="#d9b75c" stroke-width="0.7"/><path d="M775 358.6V411.4" stroke="#d9b75c" stroke-width="1.6"/><text x="191" y="395" style="font:400 25.5px Ultra!important;letter-spacing:.4px!important" fill="#fbf7ee">THINGS</text></g></g><g transform="translate(8 -1.5) rotate(3.2 375 414)"><clipPath id="lb-p2"><path d="M333 354l-5 9 6 8-8 10 7 9-6 11 5 9-3 8H428l4-9-6-10 7-9-6-11 6-8-5-10 3-8z"/></clipPath><path d="M340 358H434l-3 9 6 9-7 10 6 10-6 9 2 8H340z" fill="#efe6d0" stroke="#cdbf9c" stroke-width=".5"/><g clip-path="url(#lb-p2)"><g ><rect x="85" y="356" width="480" height="58" rx="2.5" fill="#17405f"/><rect x="85" y="356" width="480" height="58" rx="2.5" fill="#000" opacity=".28"/><rect x="88" y="358.6" width="474" height="52.8" rx="4" fill="#17405f"/><rect x="88" y="358.6" width="474" height="52.8" rx="4" fill="url(#lb-cloth)"/><rect x="88" y="358.6" width="474" height="52.8" rx="4" fill="url(#lb-round)"/></g><text x="340" y="395" style="font:400 25.5px Ultra!important;letter-spacing:.4px!important" fill="#fbf7ee">FALL</text></g></g><g transform="translate(27 -13) rotate(-11 520 414)"><clipPath id="lb-p3"><path d="M424 354l-4 9 6 8-6 11 6 9-7 9 6 10-4 9H600V354z"/></clipPath><path d="M430 357h-9l5 9-6 10 6 10-7 9 6 9-3 9h20z" fill="#efe6d0" stroke="#cdbf9c" stroke-width=".5"/><g clip-path="url(#lb-p3)"><g ><rect x="85" y="356" width="480" height="58" rx="2.5" fill="#17405f"/><rect x="85" y="356" width="480" height="58" rx="2.5" fill="#000" opacity=".28"/><rect x="88" y="358.6" width="474" height="52.8" rx="4" fill="#17405f"/><rect x="88" y="358.6" width="474" height="52.8" rx="4" fill="url(#lb-cloth)"/><rect x="88" y="358.6" width="474" height="52.8" rx="4" fill="url(#lb-round)"/></g><text x="437" y="395" style="font:400 25.5px Ultra!important;letter-spacing:.4px!important" fill="#fbf7ee">APART</text></g></g><g ><rect x="107" y="490" width="398" height="56" rx="2.5" fill="#ffba08"/><rect x="107" y="490" width="398" height="56" rx="2.5" fill="#000" opacity=".28"/><rect x="110" y="492.6" width="392" height="50.8" rx="4" fill="#ffba08"/><rect x="110" y="492.6" width="392" height="50.8" rx="4" fill="url(#lb-cloth)"/><rect x="110" y="492.6" width="392" height="50.8" rx="4" fill="url(#lb-round)"/><path d="M123 492.6V543.4" stroke="#10283a" stroke-width="1.6"/><path d="M127.5 492.6V543.4" stroke="#10283a" stroke-width="0.7"/><path d="M484.5 492.6V543.4" stroke="#10283a" stroke-width="0.7"/><path d="M489 492.6V543.4" stroke="#10283a" stroke-width="1.6"/><path d="M418 543.4a19 19 0 0 1 38 0z" fill="#10283a"/><path d="M460.6 539.2L478.4 536.1" stroke="#10283a" stroke-width="1.800" stroke-linecap="round"/><path d="M457.8 531.4L466.4 526.4" stroke="#10283a" stroke-width="1.800" stroke-linecap="round"/><path d="M452.4 525.0L464.0 511.2" stroke="#10283a" stroke-width="1.800" stroke-linecap="round"/><path d="M445.2 520.8L448.6 511.5" stroke="#10283a" stroke-width="1.800" stroke-linecap="round"/><path d="M437.0 519.4L437.0 501.4" stroke="#10283a" stroke-width="1.800" stroke-linecap="round"/><path d="M428.8 520.8L425.4 511.5" stroke="#10283a" stroke-width="1.800" stroke-linecap="round"/><path d="M421.6 525.0L410.0 511.2" stroke="#10283a" stroke-width="1.800" stroke-linecap="round"/><path d="M416.2 531.4L407.6 526.4" stroke="#10283a" stroke-width="1.800" stroke-linecap="round"/><path d="M413.4 539.2L395.6 536.1" stroke="#10283a" stroke-width="1.800" stroke-linecap="round"/><text x="191" y="528" style="font:700 29px 'Cabin Condensed'!important" fill="#10283a">A Raisin in the Sun</text></g><text x="189" y="235" style="font:800 41px Alegreya!important;letter-spacing:-.4px!important" fill="currentColor">What connects</text><text x="189" y="275" style="font:800 41px Alegreya!important;letter-spacing:-.4px!important" fill="currentColor">these four books?</text></svg></div>
+    <div class="say">
+      <p>Each puzzle hides four groups of four. New games arrive Monday through Friday.</p>
+      <p><b id="landCount"></b></p>
+      <div class="center">
+        <button class="btn primary" id="landNotify">Get Notified</button>
+        <button class="btn" id="landHelp">How to Play</button>
+      </div>
+      <button type="button" id="landAnswer" aria-pressed="false" title="Turn the answer over">Answer: each title is borrowed from a line of poetry.</button>
+    </div>
+  </section>
+
   <main id="main" hidden>
     <p id="prompt">Create four groups of four!</p>
     <p id="hintKey"><span class="mani-ico">☞︎</span> = Hint</p>
@@ -1796,6 +1978,8 @@ html[data-theme="playbill"] .stats b{font-size:min(2rem,max(32px,9vw))}
     <button class="mani m1" data-k="0" aria-label="Hint 1" title="Hint">☞︎</button>
     <button class="mani m2" data-k="1" aria-label="Hint 2" title="Hint">☜︎</button>
     <button class="mani m3" data-k="2" aria-label="Hint 3" title="Hint">☞︎</button>
+    <button class="mani ask" id="askBtn" aria-label="Ask the Librarian" title="Ask the Librarian"></button>
+    <section id="facts" aria-labelledby="factsTitle" hidden><h3 id="factsTitle">Marginalia</h3><div id="factList"></div></section>
     </div>
     <div id="notebook" hidden><div id="noteList"></div></div>
     <div id="msg" role="status" aria-live="polite"></div>
@@ -1822,13 +2006,23 @@ html[data-theme="playbill"] .stats b{font-size:min(2rem,max(32px,9vw))}
 
 <div id="toast" aria-hidden="true"></div>
 
+<dialog id="askDlg" aria-labelledby="askTitle">
+  <div class="dlg">
+    <button class="close" data-close aria-label="Close">&times;</button>
+    <h2 id="askTitle">Card Catalogue</h2>
+    <p class="aside">The librarian has pulled three cards from this puzzle. Open each one to read its note.</p>
+    <div id="drawers" aria-live="polite"></div>
+    <div class="askEnd"><p class="aside" id="askLeft"></p><button class="btn primary" id="askDone" data-close hidden>Back to the puzzle</button></div>
+  </div>
+</dialog>
+
 <dialog id="themeDlg" aria-labelledby="themeTitle">
   <div class="dlg">
     <button class="close" data-close aria-label="Close">&times;</button>
     <h2 id="themeTitle">Theme</h2>
     <p>Choose how “Only connect!” looks. Your choice is saved on this device.</p>
     <div class="themes" id="themeList" role="radiogroup" aria-labelledby="themeTitle">
-      <button type="button" class="themeOpt" role="radio" aria-checked="false" data-theme="bookcloth"><span class="sw" style="background:linear-gradient(135deg,#13324a 0 55%,#c9a54c 55% 68%,#c0182a 68%)" aria-hidden="true"></span><b>Bookcloth</b><small>Navy cloth covers, gilt rules and a red ribbon.</small></button>
+      <button type="button" class="themeOpt" role="radio" aria-checked="false" data-theme="bookcloth"><span class="sw" style="background:linear-gradient(135deg,#13324a 0 55%,#c9a54c 55% 68%,#c0182a 68%)" aria-hidden="true"></span><b>Bookcloth</b><small>Navy cloth covers, gilt rules, and a red ribbon.</small></button>
       <button type="button" class="themeOpt" role="radio" aria-checked="false" data-theme="annotation"><span class="sw" style="background:linear-gradient(135deg,#f6f1e4 0 60%,#4d5157 60% 72%,#b5302a 72%)" aria-hidden="true"></span><b>Annotation</b><small>A well-read page with pencil notes in the margins.</small></button>
       <button type="button" class="themeOpt" role="radio" aria-checked="false" data-theme="paperback"><span class="sw" style="background:linear-gradient(135deg,#bfd6d2 0 45%,#25292a 45% 60%,#f5eedb 60% 80%,#d9412b 80%)" aria-hidden="true"></span><b>Paperback</b><small>Mid-century paperback covers on a duck-egg shelf.</small></button>
       <button type="button" class="themeOpt" role="radio" aria-checked="false" data-theme="cyanotype"><span class="sw" style="background:linear-gradient(135deg,#1d4b86 0 65%,#f1f4f6 65%)" aria-hidden="true"></span><b>Cyanotype</b><small>A blue-and-white sun print.</small></button>
@@ -1843,9 +2037,9 @@ html[data-theme="playbill"] .stats b{font-size:min(2rem,max(32px,9vw))}
   <div class="dlg">
     <button class="close" data-close aria-label="Close">&times;</button>
     <h2 id="designTitle">Design a Puzzle</h2>
-    <p>To design a puzzle for “Only connect!”, test your ideas at <a href="https://connectionsplus.io/create" target="_blank" rel="noopener">connectionsplus.io/create</a>. Create four groups of four that share something in common, then email your categories to <a href="mailto:craig.carey@usm.edu">craig.carey@usm.edu</a>. We’d love to feature your puzzle in a future release!</p>
+    <p>To design a puzzle for “Only connect!”, test your ideas at <a href="https://connectionsplus.io/create" target="_blank" rel="noopener">connectionsplus.io/create</a>. Create four groups of four that share something in common related to literature, then email your categories to <a href="mailto:craig.carey@usm.edu">craig.carey@usm.edu</a>. We’d love to feature your puzzle in a future release!</p>
     <h4>A Note to Teachers</h4>
-    <p>“Only connect!” is a great game to play in the classroom. Students love designing puzzles and it encourages them to create different connections across authors, books, periods, genres, terms, and other literary categories. It’s also a fun way to review class material and kickstart critical thinking.</p>
+    <p>“Only connect!” is a fun and engaging game to play in the English classroom. Students love designing puzzles and it encourages them to create different connections across authors, books, periods, genres, terms, and other literary categories. It’s also a cool way to review class material and kickstart critical thinking. Challenge your students to design a puzzle and email it to us.</p>
     <p class="about-c"><i>“Live in fragments no longer.”</i> <span style="white-space:nowrap">— E. M. Forster</span></p>
   </div>
 </dialog>
@@ -1855,10 +2049,10 @@ html[data-theme="playbill"] .stats b{font-size:min(2rem,max(32px,9vw))}
     <button class="close" data-close aria-label="Close">&times;</button>
     <h2 id="aboutTitle">About</h2>
     <p>“Only connect!” is a literature-themed puzzle and matching game inspired by the New York Times game Connections. Find groups of four that share something in common.</p>
-    <p>New puzzles arrive every Monday, Wednesday, and Friday. The title and epigraph of “Only connect!” come from E. M. Forster’s novel <i>Howards End</i> (1910).</p>
+    <p>New puzzles arrive every Monday through Friday. The title and epigraph of "Only connect!" come from E. M. Forster’s <i>Howards End</i> (1910).</p>
     <h4>Credits</h4>
-    <p class="about-c">Designed and developed by <b>Dr. Craig Carey</b>, Associate Professor of English at The University of Southern Mississippi. Built with Claude Code.</p>
-    <p class="about-c">Playtested by members of <a href="https://usmgamestudies.itch.io/" target="_blank" rel="noopener">USM Game Studies</a>, a student group sponsored by the <a href="https://www.usm.edu/humanities/index.php" target="_blank" rel="noopener">School of Humanities</a>.</p>
+    <p class="about-c">Designed and developed by <b>Dr. Craig Carey</b>, Associate Professor of English at The University of Southern Mississippi. Crafted with Claude Code.</p>
+    <p class="about-c">Playtested by members of <a href="https://usmgamestudies.itch.io/" target="_blank" rel="noopener">USM Game Studies</a>, a student organization sponsored by the <a href="https://www.usm.edu/humanities/index.php" target="_blank" rel="noopener">School of Humanities</a>.</p>
     <h4>License</h4>
     <p class="about-c"><span class="ccicons big"><svg class="cci" aria-hidden="true" focusable="false" viewBox="0 0 30 30" xmlns="http://www.w3.org/2000/svg"><path d="M14.972 0c4.196 0 7.769 1.465 10.715 4.393A14.426 14.426 0 0128.9 9.228C29.633 11.04 30 12.964 30 15c0 2.054-.363 3.978-1.085 5.772a13.77 13.77 0 01-3.2 4.754 15.417 15.417 0 01-4.983 3.322A14.932 14.932 0 0114.973 30c-1.982 0-3.88-.38-5.692-1.14a15.087 15.087 0 01-4.875-3.293c-1.437-1.437-2.531-3.058-3.281-4.862A14.71 14.71 0 010 15c0-1.982.38-3.888 1.138-5.719a15.062 15.062 0 013.308-4.915C7.303 1.456 10.812 0 14.972 0zm.055 2.706c-3.429 0-6.313 1.196-8.652 3.589a12.896 12.896 0 00-2.72 4.031 11.814 11.814 0 00-.95 4.675c0 1.607.316 3.156.95 4.646a12.428 12.428 0 002.72 3.992 12.362 12.362 0 003.99 2.679c1.483.616 3.037.924 4.662.924 1.607 0 3.164-.312 4.675-.937a12.954 12.954 0 004.084-2.705c2.339-2.286 3.508-5.152 3.508-8.6 0-1.66-.304-3.231-.91-4.713a11.994 11.994 0 00-2.651-3.965c-2.412-2.41-5.314-3.616-8.706-3.616zm-.188 9.803l-2.01 1.045c-.215-.445-.477-.758-.79-.937-.312-.178-.602-.268-.87-.268-1.34 0-2.01.884-2.01 2.652 0 .803.17 1.446.509 1.928.34.482.84.724 1.5.724.876 0 1.492-.43 1.85-1.286l1.847.937a4.407 4.407 0 01-1.634 1.728c-.696.42-1.464.63-2.303.63-1.34 0-2.42-.41-3.242-1.233-.821-.82-1.232-1.964-1.232-3.428 0-1.428.416-2.562 1.246-3.401.83-.84 1.879-1.26 3.147-1.26 1.858 0 3.188.723 3.992 2.17zm8.652 0l-1.983 1.045c-.214-.445-.478-.758-.79-.937-.313-.178-.613-.268-.897-.268-1.34 0-2.01.884-2.01 2.652 0 .803.17 1.446.51 1.928.338.482.838.724 1.5.724.874 0 1.49-.43 1.847-1.286l1.875.937a4.606 4.606 0 01-1.66 1.728c-.696.42-1.455.63-2.277.63-1.357 0-2.441-.41-3.253-1.233-.814-.82-1.22-1.964-1.22-3.428 0-1.428.415-2.562 1.246-3.401.83-.84 1.879-1.26 3.147-1.26 1.857 0 3.18.723 3.965 2.17z" fill="currentColor"/></svg><svg class="cci" aria-hidden="true" focusable="false" viewBox="0 0 30 30" xmlns="http://www.w3.org/2000/svg"><path d="M14.973 0c4.213 0 7.768 1.446 10.66 4.34C28.544 7.25 30 10.803 30 15c0 4.215-1.43 7.723-4.287 10.526C22.678 28.51 19.098 30 14.973 30c-4.054 0-7.571-1.474-10.553-4.42C1.474 22.633 0 19.107 0 15S1.474 7.34 4.42 4.34C7.313 1.446 10.83 0 14.973 0zm.054 2.706c-3.41 0-6.295 1.196-8.652 3.589-2.447 2.5-3.67 5.402-3.67 8.706 0 3.321 1.214 6.196 3.642 8.624 2.429 2.429 5.322 3.642 8.679 3.642 3.339 0 6.25-1.222 8.732-3.67 2.358-2.267 3.536-5.133 3.536-8.598 0-3.41-1.197-6.311-3.589-8.705-2.392-2.392-5.285-3.588-8.678-3.588zm4.018 8.57v6.134H17.33v7.286h-4.66V17.41h-1.714v-6.134a.93.93 0 01.28-.683.933.933 0 01.684-.281h6.161c.25 0 .474.093.67.28a.912.912 0 01.294.684zM12.91 7.42c0-1.41.696-2.116 2.09-2.116s2.09.705 2.09 2.116c0 1.393-.697 2.09-2.09 2.09-1.393 0-2.09-.697-2.09-2.09z" fill="currentColor"/></svg><svg class="cci" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 30"><path d="M14.973 0c4.214 0 7.768 1.446 10.66 4.339C28.544 7.232 30 10.786 30 15c0 4.215-1.429 7.723-4.287 10.527C22.678 28.51 19.097 30 14.973 30c-4.072 0-7.59-1.482-10.553-4.446C1.474 22.607 0 19.09 0 15c0-4.107 1.474-7.66 4.42-10.66C7.313 1.446 10.83 0 14.973 0zM3.375 10.956c-.446 1.232-.67 2.58-.67 4.045 0 3.321 1.214 6.196 3.642 8.624 2.447 2.412 5.34 3.617 8.679 3.617 3.375 0 6.285-1.223 8.733-3.67.875-.839 1.561-1.714 2.061-2.626l-5.651-2.518a3.866 3.866 0 01-1.433 2.317c-.76.598-1.657.943-2.693 1.031v2.304h-1.74v-2.304c-1.661-.017-3.18-.615-4.554-1.794l2.063-2.089c.981.91 2.098 1.366 3.348 1.366.517 0 .96-.116 1.326-.349.366-.231.55-.615.55-1.151 0-.376-.135-.68-.402-.911l-1.447-.617-1.767-.804-2.384-1.044-7.661-3.427zm11.652-8.278c-3.41 0-6.295 1.206-8.652 3.616-.59.59-1.143 1.26-1.66 2.01l5.732 2.571a3.513 3.513 0 011.42-1.888c.695-.473 1.508-.737 2.437-.79V5.893h1.741v2.304c1.376.071 2.625.535 3.75 1.392L17.84 11.6c-.84-.59-1.697-.884-2.572-.884-.464 0-.88.09-1.245.267-.366.179-.55.483-.55.911 0 .125.045.25.134.375l1.902.858 1.313.59 2.41 1.07 7.687 3.429c.25-1.054.375-2.125.375-3.214 0-3.447-1.196-6.349-3.588-8.707-2.375-2.41-5.27-3.616-8.68-3.616z" fill="currentColor"/></svg></span><br>“Only connect!” is licensed under <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="license noopener">CC BY-NC 4.0</a>. You may share and adapt it for non-commercial purposes, as long as you give credit.</p>
   </div>
@@ -1868,18 +2062,19 @@ html[data-theme="playbill"] .stats b{font-size:min(2rem,max(32px,9vw))}
   <div class="dlg">
     <button class="close" data-close aria-label="Close">&times;</button>
     <h2 id="helpTitle">How to Play</h2>
-    <p>Find groups of four that share something in common. A group might include writers from the same movement, characters from a single book, related literary terms, and other curious or concealed patterns.</p>
+    <p>Find groups of four that share something in common. A group might include writers from the same movement, characters from a single book, related literary terms, or other literary connections.</p>
     <ul>
       <li>Pick four, then tap <b>Submit</b>. <span id="pickHow">A red bookmark marks each pick.</span></li>
       <li>Get it right and the group is bound together with its category.</li>
       <li>You can make <b>four mistakes</b> before the game ends.</li>
       <li>Stuck? Tap a <span class="mani-ico">☞︎</span> hint for a clue. Each puzzle has three.</li>
+      <li>Don’t know a title or a name? <b>Ask the Librarian</b> to open the card catalogue, where three of the puzzle’s cards have a short note. Visit as often as you like; it never costs a mistake.</li>
       <li>Some books could fit more than one group. Work out which fits where!</li>
     </ul>
     <h4>Example</h4>
     <div class="example"><div>Hamlet</div><div>Othello</div><div>King Lear</div><div>Macbeth</div></div>
     <p style="text-align:center;margin:4px 0 0"><i>Shakespeare tragedies</i></p>
-    <p>A new puzzle arrives every Monday, Wednesday, and Friday.</p>
+    <p>A new puzzle arrives every Monday through Friday.</p>
   </div>
 </dialog>
 
@@ -1899,10 +2094,21 @@ html[data-theme="playbill"] .stats b{font-size:min(2rem,max(32px,9vw))}
     </div>
     <h4 id="nextHead">Next puzzle</h4>
     <p id="countdown"><span id="cdText"></span></p>
-    <div class="center" style="gap:10px;flex-wrap:wrap"><button class="btn" id="archiveBtn">Past Games</button><button class="btn" id="futureBtn">Future Games</button></div>
+    <h4 id="pastHead">Past Games</h4>
+    <p class="about-c" style="margin:0 0 10px">Missed a puzzle? Visit the archive to catch up.</p>
+    <div class="center" style="gap:10px;flex-wrap:wrap"><button class="btn" id="archiveBtn">Past Games</button></div>
+    <div id="signupBlock">
+      <h4>Get notified?</h4>
+      <p class="about-c">We’ll send new puzzles to your inbox every Monday.</p>
+      <div class="center"><button class="btn" id="signupBtn">Sign Up</button></div>
+    </div>
     <h4>Design a Puzzle</h4>
-    <p class="about-c" style="margin:0 0 10px">Have an idea for a literature-themed puzzle? Create your own and it could appear in a future edition of “Only connect!”</p>
+    <p class="about-c" style="margin:0 0 10px">Create your own literature-themed puzzle and it could appear in a future edition of “Only connect!”</p>
     <div class="center"><button class="btn" id="designFromResults">Design a Puzzle</button></div>
+    <div id="linkBlock" hidden>
+      <h4>Learn More</h4>
+      <p class="about-c" id="linkLine">Love literature and games? Explore the <a href="https://www.usm.edu/humanities/index.php" target="_blank" rel="noopener">School of Humanities</a>, the <a href="https://www.usm.edu/undergraduate-programs/english.php" target="_blank" rel="noopener">English Program</a>, and <a href="https://usmgamestudies.itch.io/" target="_blank" rel="noopener">USM Game Studies</a> at Southern Miss.</p>
+    </div>
   </div>
 </dialog>
 
@@ -1910,7 +2116,7 @@ html[data-theme="playbill"] .stats b{font-size:min(2rem,max(32px,9vw))}
   <div class="dlg">
     <button class="close" data-close aria-label="Close">&times;</button>
     <h2 id="notifyTitle">Get Notified</h2>
-    <p style="text-align:center">Enter your email and we’ll tell you when a new puzzle is ready.</p>
+    <p style="text-align:center">Enter your email and we’ll send you new puzzles every Monday.</p>
     <form id="notifyForm" novalidate>
       <label class="sr" for="notifyEmail">Email address</label>
       <input id="notifyEmail" type="email" inputmode="email" autocomplete="email" placeholder="Enter your email" required maxlength="254">
@@ -1938,11 +2144,11 @@ html[data-theme="playbill"] .stats b{font-size:min(2rem,max(32px,9vw))}
 /* ============================== SETTINGS ============================== */
 const CONFIG = {
   csvUrl: 'games.csv',        // path to your spreadsheet (exported as CSV), next to this file
-  startDate: '2026-12-19',    // YYYY-MM-DD: Game 1 is live from this day until the second release day (visitors' local time)
-  releaseDays: [1, 3, 5],     // days a new game appears: 0=Sun 1=Mon 2=Tue 3=Wed 4=Thu 5=Fri 6=Sat
+  startDate: '2027-01-18',    // YYYY-MM-DD, best on a Monday: the day Game 1 goes live (visitors' local time). Changing it restarts the cycle and clears players' saved games and statistics
+  releaseDays: [1, 2, 3, 4, 5],   // days a new game appears: 0=Sun 1=Mon 2=Tue 3=Wed 4=Thu 5=Fri 6=Sat
   maxMistakes: 4,
   siteUrl: 'https://cbcarey.github.io/onlyconnect/',   // the game's public address, used in shared results
-  shareImage: 'og-image.png?v=6',   // banner shown with results and in copied results; raise v= whenever og-image.png changes
+  shareImage: 'og-image.png?v=7',   // banner shown with results and in copied results; raise v= whenever og-image.png changes
   siteName: '“Only connect!”',
   social: { itch: 'https://usmgamestudies.itch.io/', instagram: 'https://www.instagram.com/usm.lit.games/', github: 'https://github.com/cbcarey' },
   subscribeUrl: 'https://script.google.com/macros/s/AKfycbzFtUHjc69yOwUiCLytSeLNxgLgMMJ_VuPCjWvr41-TQWICpK17qByKpdewAfMTbu36wg/exec'   // your Google Apps Script web app
@@ -1951,7 +2157,6 @@ const CONFIG = {
 
 const $ = s => document.querySelector(s);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-const EMOJI = ['🟨','🟦','🟩','⬛'];
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const wait = ms => sleep(reduceMotion ? 0 : ms);
 
@@ -1984,14 +2189,15 @@ function parseCSV(text){
 function buildGames(rows){
   const head = rows[0].map(h => h.trim().toLowerCase());
   const col = (name, fallback) => { const i = head.indexOf(name); return i >= 0 ? i : fallback; };
-  const iGame = col('game',0), iCat = col('category',1), iE = col('entry1',2), iDiff = col('difficulty',-1), iFact = col('fact1',-1), iHint = col('hint1',-1);
-  const map = new Map(), diffs = {}, facts = {}, hints = {};
+  const iGame = col('game',0), iCat = col('category',1), iE = col('entry1',2), iDiff = col('difficulty',-1), iFact = col('fact1',-1), iHint = col('hint1',-1), iCard = col('card1',-1);
+  const map = new Map(), diffs = {}, facts = {}, hints = {}, cards = {};
   rows.slice(1).forEach(r => {
     const id = (r[iGame] || '').trim();
     if (!id) return;
     if (iDiff >= 0 && r[iDiff]) diffs[id] = r[iDiff].trim();
     if (iFact >= 0 && !facts[id]) facts[id] = [0,1,2].map(k => (r[iFact + k] || '').trim()).filter(Boolean);
     if (iHint >= 0 && !hints[id]) hints[id] = [0,1,2].map(k => (r[iHint + k] || '').trim());
+    if (iCard >= 0 && !cards[id]) cards[id] = [0,2,4].map(k => ({ title: (r[iCard + k] || '').trim(), note: (r[iCard + k + 1] || '').trim() }));
     const entries = [0,1,2,3].map(k => (r[iE + k] || '').trim());
     if (!map.has(id)) map.set(id, []);
     map.get(id).push({ name: (r[iCat] || '').trim(), entries });
@@ -2000,7 +2206,8 @@ function buildGames(rows){
   map.forEach((cats, id) => {
     const ok = cats.length === 4 && cats.every(c => c.name && c.entries.every(Boolean));
     if (!ok){ console.warn('Skipping game', id, '– needs exactly 4 categories with 4 entries each.'); return; }
-    games.push({ id, cats, difficulty: diffs[id] || '', facts: facts[id] || [], hints: hints[id] || ['','',''] });
+    games.push({ id, cats, difficulty: diffs[id] || '', facts: facts[id] || [], hints: hints[id] || ['','',''],
+      catalogue: (cards[id] || []).filter(c => c.note && cats.some(g => g.entries.includes(c.title))) });
   });
   games.sort((a,b) => {
     const x = parseFloat(a.id), y = parseFloat(b.id);
@@ -2008,6 +2215,18 @@ function buildGames(rows){
   });
   return games;
 }
+
+/* ---------- new cycle ---------- */
+// Saved games are filed by game number, so they only make sense within one schedule. When startDate or
+// releaseDays changes, clear each returning player's old games and statistics once. Their theme is kept.
+(function startAnew(){
+  const cycle = CONFIG.startDate + '|' + CONFIG.releaseDays.join('');
+  if (store.get('ll:cycle') === cycle) return;
+  try {
+    Object.keys(localStorage).filter(k => /^ll:(play:|preview:|stats$)/.test(k)).forEach(k => localStorage.removeItem(k));
+  } catch(e){}
+  store.set('ll:cycle', cycle);
+})();
 
 /* ---------- date / schedule ---------- */
 function ymd(s){ const [y,m,d] = s.split('-').map(Number); return [y, m-1, d]; }
@@ -2090,10 +2309,12 @@ function render(){
     return d;
   }));
   const done = state.status !== 'playing';
-  els.shuffle.hidden = els.deselect.hidden = els.submit.hidden = done;
   els.results.hidden = !done;
   $('#mistakes').hidden = done;
   els.prompt.textContent = done ? (state.status === 'won' ? 'Well read!' : 'Better luck next time!') : 'Create four groups of four!';
+  // Once the shelves are full, all of the puzzle's facts appear under them.
+  $('#facts').hidden = !done || !game.facts.length;
+  $('#factList').replaceChildren(...(done ? game.facts.map(f => el('p', '', f)) : []));
   updateButtons();
   renderHints();
   requestAnimationFrame(fitTiles);
@@ -2102,7 +2323,7 @@ function hintsUsed(){ return state.hints || []; }
 function renderHints(){
   const used = hintsUsed(), playing = state.status === 'playing', has = game.hints.some(Boolean);
   $('#hintKey').hidden = !playing || !has;
-  document.querySelectorAll('.mani').forEach(b => {
+  document.querySelectorAll('.mani[data-k]').forEach(b => {
     const k = +b.dataset.k, isUsed = used.includes(k), solvedK = state.solved.includes(k);
     b.hidden = !playing || !game.hints[k];
     b.classList.toggle('used', isUsed);
@@ -2111,13 +2332,52 @@ function renderHints(){
   });
   const list = $('#noteList'); list.replaceChildren();
   used.forEach(k => { const d = el('div', 'note'); d.append(el('span', 'nk', '\u261e\ufe0e'), document.createTextNode(game.hints[k])); list.appendChild(d); });
-  $('#notebook').hidden = !playing || !used.length;
+  $('#notebook').hidden = !playing || !list.children.length;
+  requestAnimationFrame(roomForNotes);
+  $('#askBtn').hidden = !playing || !game.catalogue.length;
+}
+
+/* ---------- ask the librarian ---------- */
+// The librarian opens the card catalogue: three of the puzzle's cards (Card1-3 in games.csv), each with a short
+// note (Note1-3). The notes stay in the catalogue: it can be opened any time, and starts with all drawers closed.
+let drawersOpen = [];
+// Where the notes sit in the left margin, keep the page tall enough that they never run into the footer.
+function roomForNotes(){
+  const nb = $('#notebook'), main = $('#main'), beside = !nb.hidden && getComputedStyle(nb).position === 'absolute';
+  main.style.minHeight = beside ? (nb.offsetTop + nb.offsetHeight + 16) + 'px' : '';
+}
+function openAsk(){
+  if (busy || state.status !== 'playing') return;
+  drawersOpen = [];
+  drawCatalogue();
+  $('#askDlg').showModal();
+}
+function drawCatalogue(){
+  const seen = drawersOpen, left = game.catalogue.length - seen.length;
+  $('#drawers').replaceChildren(...game.catalogue.map((c, k) => {
+    const open = seen.includes(k), d = el(open ? 'div' : 'button', 'drawer');
+    if (open) d.append(el('p', 'ct', displayTitle(c.title)), el('p', 'cn', c.note));
+    else { d.type = 'button'; d.setAttribute('aria-label', 'Open the card for ' + c.title); d.append(el('span', 'lab', displayTitle(c.title)), el('span', 'pull')); d.onclick = () => readCard(k); }
+    return d;
+  }));
+  $('#askLeft').hidden = !left; $('#askLeft').textContent = left === 1 ? 'One card left to open.' : `${left === 3 ? 'Three' : 'Two'} cards left to open.`;
+  $('#askDone').hidden = !!left;
+}
+function readCard(k){
+  if (drawersOpen.includes(k)) return;
+  drawersOpen.push(k);
+  const box = $('#drawers'), was = [...box.children];
+  drawCatalogue();
+  was.forEach((d, i) => { if (i !== k) box.children[i].style.animation = 'none'; });   // only the new card slides out
+  (box.querySelector('button') || $('#askDone')).focus({ preventScroll: true });
 }
 function giveHint(k){
   if (busy || state.status !== 'playing' || hintsUsed().includes(k) || state.solved.includes(k) || !game.hints[k]) return;
   state.hints = hintsUsed().concat(k); save(); renderHints();
 }
 function updateButtons(){
+  const done = state.status !== 'playing';
+  els.shuffle.hidden = els.deselect.hidden = els.submit.hidden = done;
   els.submit.disabled = sel.length !== 4 || busy;
   els.deselect.disabled = sel.length === 0 || busy;
   els.shuffle.disabled = busy;
@@ -2131,7 +2391,7 @@ function fitTiles(){
     s.style.fontSize = ''; s.style.overflowWrap = 'normal'; s.style.hyphens = 'manual';
     let size = parseFloat(getComputedStyle(s).fontSize);
     const tooWide = () => s.scrollWidth > s.clientWidth + 0.5, tooTall = () => s.offsetHeight > availH;
-    while (tooWide() && size > 9){ size -= 0.5; set(s, 'font-size', size + 'px'); }
+    while (tooWide() && size > 7){ size -= 0.5; set(s, 'font-size', size + 'px'); }
     if (tooWide()){ set(s, 'overflow-wrap', 'anywhere'); set(s, 'hyphens', 'auto'); }
     while (tooTall() && size > 9){ size -= 0.5; set(s, 'font-size', size + 'px'); }
   });
@@ -2182,6 +2442,7 @@ async function submit(){
   if (match >= 0){
     tileEls(chosen).forEach(b => b.classList.add('bounce'));
     await wait(480);
+    state.guesses[state.guesses.length - 1] = [match, match, match, match];   // a right guess, even when a card fits two groups
     applySolve(match, chosen); sel = []; render();
     if (state.solved.length === 4) await finish('won');
   } else {
@@ -2205,7 +2466,15 @@ async function submit(){
   busy = false; save(); updateButtons();
 }
 
-function pickFact(){ if (state.factIdx === undefined && game.facts.length) state.factIdx = Math.floor(Math.random() * game.facts.length); }
+// The shared fact becomes a question ("Did you know that ...?"), so quotations with a speaker and "Read ..." facts are left to the Marginalia
+const canAsk = f => !!f && !/” — |^Read /.test(f);
+function pickFact(){
+  if (canAsk(game.facts[state.factIdx])) return;
+  const ok = game.facts.map((f, i) => i).filter(i => canAsk(game.facts[i]));
+  state.factIdx = ok.length ? ok[Math.floor(Math.random() * ok.length)] : undefined;
+}
+// Ordinary first words lose their capital mid-sentence; names and titles ("The Odyssey") keep theirs
+const LOWER_FIRST = /^(?:(?:In|A|An|By|After|As|According|Like|Many|Most|More|Only|Fans|Readers|Copies|Publishers|Physicist|Killing|Harsh|Bronze|Denouement|Synecdoche|Pentameter|Bildungsroman|Naturalism|Catharsis)\s(?!Cold Blood)|The (?=[a-z“]|(?:Inklings|Newbery|Hugo|Edgar|Romantic|American|Dewey|Montagues|Salem|Artful|University|Globe|White Witch|Other Mother|CIA|Brothers Grimm|Pequod)\b))/;
 async function finish(status){
   state.status = status; pickFact(); save();
   if (!isPreview && !isArchive) updateStats(status === 'won');
@@ -2229,15 +2498,32 @@ function updateStats(won){
 /* ---------- share ---------- */
 function gameTitle(){ return `${CONFIG.siteName} — Game #${isPreview ? game.id : viewN + 1}`; }
 function shareUrl(){ return CONFIG.siteUrl || (location.origin && location.origin !== 'null' ? location.origin + location.pathname : location.href.split('?')[0]); }
-function gridText(){ return state.guesses.map(g => g.map(c => EMOJI[c]).join('')).join('\n'); }
-function shareFact(){ return (game.facts && game.facts[state.factIdx]) || ''; }
-function shareText(){ return gameTitle() + (shareFact() ? '\n\n' + shareFact() : '') + '\n\n' + shareUrl(); }
+// Shared result: a book for each group found and a cross for each mistake, in the order they happened, then the same in words
+const isHit = g => g.every(c => c === g[0]);
+function shareBooks(){ return '📚 ' + state.guesses.map(g => isHit(g) ? '📕' : '❌').join(''); }
+function shareLine(){
+  if (state.status === 'won') return 'I found all four groups with ' + (state.mistakes ? `${state.mistakes} mistake${state.mistakes === 1 ? '' : 's'}.` : 'no mistakes!');
+  const n = state.guesses.filter(isHit).length;
+  return (n ? `I found ${['', 'one', 'two', 'three'][n]} of the four groups.` : 'This one stumped me.') + ' Can you do better?';
+}
+function shareFact(){
+  const f = (game.facts && game.facts[state.factIdx]) || '';
+  if (!canAsk(f)) return '';
+  return 'Did you know that ' + (LOWER_FIRST.test(f) ? f[0].toLowerCase() + f.slice(1) : f).replace(/[.]?(”?)$/, '$1?');
+}
+// The streak is only shared for today's game, and only once there is one to show
+function shareStreak(){
+  const s = store.get('ll:stats');
+  return !isPreview && !isArchive && state.status === 'won' && s && s.lastWonN === periodN && s.streak > 1 ? `🔥 ${s.streak}-game streak` : '';
+}
+function shareBody(){ return gameTitle() + '\n' + shareBooks() + '\n' + shareLine() + (shareStreak() ? '\n' + shareStreak() : '') + (shareFact() ? '\n\n' + shareFact() : ''); }
+function shareText(){ return shareBody() + '\n\n' + shareUrl(); }
 function esc(t){ return String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 // Rich version for email, documents, and chat apps that accept formatting: includes the icon.
 function shareHTML(){
   const img = CONFIG.shareImage ? `<img src="${esc(new URL(CONFIG.shareImage, CONFIG.siteUrl || location.href).href)}" width="480" height="252" alt="“Only connect!” A literature-themed puzzle and matching game"><br>` : '';
   const url = esc(shareUrl());
-  return `<div>${img}<b>${esc(gameTitle())}</b>` +
+  return `<div>${img}<b>${esc(gameTitle())}</b><br>${shareBooks()}<br>${shareLine()}` + (shareStreak() ? `<br>${shareStreak()}` : '') +
     (shareFact() ? `<br><br><i>${esc(shareFact())}</i>` : '') + `<br><br><a href="${url}">${url}</a></div>`;
 }
 async function share(){
@@ -2245,7 +2531,7 @@ async function share(){
   // Phones and tablets: open the share menu with the text and the link. No file is attached:
   // Messages and other apps turn the link into a preview card with the banner (og-image.png).
   if (navigator.share && matchMedia('(pointer: coarse)').matches){
-    const data = { text: gameTitle() + (shareFact() ? '\n\n' + shareFact() : ''), url: shareUrl() };
+    const data = { text: shareBody(), url: shareUrl() };
     try { await navigator.share(data); return; }
     catch(e){ if (e && e.name === 'AbortError') return; }
   }
@@ -2277,7 +2563,7 @@ let cdTimer;
 function openResults(){
   const dlg = $('#resultsDlg');
   const done = state.status !== 'playing';
-  $('#finishedBlock').hidden = $('#shareBlock').hidden = !done;
+  $('#finishedBlock').hidden = $('#shareBlock').hidden = $('#linkBlock').hidden = !done;
   $('#resultsTitle').textContent = done ? (state.status === 'won' ? (state.mistakes === 0 ? 'Perfect!' : 'Solved!') : 'Game Over') : 'Statistics';
   if (done){
     $('#finishedText').textContent = state.status === 'won'
@@ -2288,10 +2574,14 @@ function openResults(){
     pickFact();
     const img = document.createElement('img'); img.id = 'shareImg'; img.src = CONFIG.shareImage; img.alt = ''; prev.appendChild(img);
     const t = document.createElement('span'); t.className = 't'; t.textContent = gameTitle();
+    const g = document.createElement('span'); g.className = 'g'; g.textContent = shareBooks();
+    const w = document.createElement('span'); w.className = 'k'; w.textContent = shareLine();
+    const k = document.createElement('span'); k.className = 'k s'; k.textContent = shareStreak(); k.hidden = !shareStreak();
     const f = document.createElement('span'); f.className = 'f'; f.textContent = shareFact();
     const u = document.createElement('span'); u.className = 'u'; u.textContent = shareUrl();
-    prev.append(t, f, u);
+    prev.append(t, g, w, k, f, u);
   }
+  $('#signupBlock').hidden = !!store.get('ll:subscribed');
   const s = store.get('ll:stats') || { played:0, won:0, streak:0, maxStreak:0 };
   const items = [[s.played,'Played'],[s.played ? Math.round(100*s.won/s.played) : 0,'Win %'],[s.streak,'Current streak'],[s.maxStreak,'Max streak']];
   $('#statsRow').replaceChildren(...items.map(([v,l]) => {
@@ -2334,7 +2624,8 @@ function openArchive(){
   if (periodN === 0) list.appendChild(el('p', 'aside', 'No past games yet. Check back after the next game arrives!'));
   $('#resultsDlg').close(); $('#archiveDlg').showModal();
 }
-$('#futureBtn').addEventListener('click', () => { $('#notifyMsg').textContent = ''; $('#notifyDlg').showModal(); setTimeout(() => $('#notifyEmail').focus(), 50); });
+function openNotify(){ $('#notifyMsg').textContent = ''; $('#notifyDlg').showModal(); setTimeout(() => $('#notifyEmail').focus(), 50); }
+$('#signupBtn').addEventListener('click', openNotify);
 $('#notifyForm').addEventListener('submit', e => {
   e.preventDefault();
   const emailInput = $('#notifyEmail').value.trim(), msg = $('#notifyMsg'), btn = $('#notifyBtn');
@@ -2343,7 +2634,7 @@ $('#notifyForm').addEventListener('submit', e => {
   if ($('#notifyHp').value){ say('Success! You have been added to the notification list.', 'ok'); return; }  // spam trap
   btn.disabled = true; say('Submitting...');
   fetch(CONFIG.subscribeUrl, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ email: emailInput }) })
-    .then(() => { say('Success! You have been added to the notification list.', 'ok'); $('#notifyForm').reset(); btn.disabled = false; })
+    .then(() => { say('Success! You have been added to the notification list.', 'ok'); $('#notifyForm').reset(); btn.disabled = false; store.set('ll:subscribed', true); $('#signupBlock').hidden = true; })
     .catch(err => { console.error('Error!', err.message); say('Something went wrong. Please try again.', 'bad'); btn.disabled = false; });
 });
 document.querySelectorAll('.soc').forEach(a => {
@@ -2357,7 +2648,9 @@ $('#sharePreview').addEventListener('click', share);
 $('#sharePreview').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); share(); } });
 els.results.addEventListener('click', openResults);
 els.submit.addEventListener('click', submit);
-document.querySelectorAll('.mani').forEach(b => b.addEventListener('click', () => giveHint(+b.dataset.k)));
+document.querySelectorAll('.mani[data-k]').forEach(b => b.addEventListener('click', () => giveHint(+b.dataset.k)));
+$('#askBtn').addEventListener('click', openAsk);
+
 els.deselect.addEventListener('click', () => { sel = []; els.board.querySelectorAll('.tile').forEach(b => b.setAttribute('aria-pressed','false')); updateButtons(); });
 els.shuffle.addEventListener('click', () => { state.order = shuffle(state.order); save(); render(); });
 // Keep the mistakes line resting on top of the button bar, whatever the bar's height
@@ -2367,8 +2660,8 @@ function pinMistakes(){
   document.documentElement.style.setProperty('--below', stays ? '6px' : cur === 'destijl' ? '0px' : '14px');   // space under the line
 }
 if (window.ResizeObserver) new ResizeObserver(pinMistakes).observe($('#controls'));
-new MutationObserver(pinMistakes).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
-addEventListener('resize', pinMistakes);
+new MutationObserver(() => { pinMistakes(); roomForNotes(); setTimeout(roomForNotes, 500); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+addEventListener('resize', () => { pinMistakes(); roomForNotes(); });
 // The solid backing is only needed while the line or the buttons are covering the board
 if (window.IntersectionObserver){
   const end = document.createElement('div'); end.style.cssText = 'height:1px;margin-top:-1px'; end.setAttribute('aria-hidden', 'true');
@@ -2383,7 +2676,39 @@ function showError(html){
   const el = $('#loading'); el.hidden = false; el.innerHTML = html;
   $('#gameLabel').textContent = '';
 }
+// Until launch day (the first release day on or after startDate, at midnight in the visitor's time zone), show the
+// landing page instead of a puzzle. It gives way to Game #1 by itself. ?game= previews skip it.
+function showLanding(){
+  const at = releaseDate(0);
+  if (new Date() >= at || new URLSearchParams(location.search).get('game')) return false;
+  const land = $('#landing'), stats = $('#statsBtn');
+  const day = at.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }), spine = $('#landDay');
+  spine.textContent = day; $('#landTitle').textContent = 'Game #1 arrives ' + day;
+  if (day.length > 19){ spine.setAttribute('textLength', 368); spine.setAttribute('lengthAdjust', 'spacingAndGlyphs'); }   // a long date still fits the spine
+  const faces = document.createElement('link'); faces.rel = 'stylesheet';   // the lettering on the spines, needed only here
+  faces.href = 'https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Alegreya:ital,wght@0,800;1,500&family=Cabin+Condensed:wght@700&family=IM+Fell+English:ital@1&family=Ultra&display=swap';
+  document.head.appendChild(faces);
+  $('#landAnswer').addEventListener('click', e => { const b = e.currentTarget; b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); });
+  $('#gameLabel').textContent = '';
+  $('#loading').hidden = stats.hidden = true; land.hidden = false;
+  $('#landHelp').addEventListener('click', () => $('#helpBtn').click());
+  $('#landNotify').addEventListener('click', openNotify);
+  let timer;
+  const tick = () => {
+    $('#landNotify').hidden = !!store.get('ll:subscribed');
+    const ms = at - new Date();
+    if (ms > 0){
+      const d = Math.floor(ms/864e5), h = Math.floor(ms%864e5/36e5), m = Math.floor(ms%36e5/6e4);
+      $('#landCount').textContent = `Opens in ${d ? d+'d ' : ''}${h}h ${m}m`;
+    } else if (!document.querySelector('dialog[open]')){   // let someone finish reading or signing up first
+      clearInterval(timer); land.hidden = true; stats.hidden = false; $('#loading').hidden = false; $('#gameLabel').textContent = 'Loading…'; boot();
+    }
+  };
+  timer = setInterval(tick, 1000); tick();
+  return true;
+}
 async function boot(){
+  if (showLanding()) return;
   let text;
   try {
     const res = await fetch(CONFIG.csvUrl, { cache: 'no-cache' });
