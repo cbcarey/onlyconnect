@@ -2151,7 +2151,8 @@ const CONFIG = {
   shareImage: 'og-image.png?v=7',   // banner shown with results and in copied results; raise v= whenever og-image.png changes
   siteName: '“Only connect!”',
   social: { itch: 'https://usmgamestudies.itch.io/', instagram: 'https://www.instagram.com/usm.lit.games/', github: 'https://github.com/cbcarey' },
-  subscribeUrl: 'https://script.google.com/macros/s/AKfycbzFtUHjc69yOwUiCLytSeLNxgLgMMJ_VuPCjWvr41-TQWICpK17qByKpdewAfMTbu36wg/exec'   // your Google Apps Script web app
+  subscribeUrl: 'https://script.google.com/macros/s/AKfycbzFtUHjc69yOwUiCLytSeLNxgLgMMJ_VuPCjWvr41-TQWICpK17qByKpdewAfMTbu36wg/exec',   // your Google Apps Script web app
+  counterUrl: 'https://cbcarey.goatcounter.com/count'   // anonymous visit and play counts (GoatCounter); set to '' to turn counting off
 };
 /* ====================================================================== */
 
@@ -2165,6 +2166,30 @@ const store = {
   get(k){ try { return JSON.parse(localStorage.getItem(k)); } catch(e){ return null; } },
   set(k,v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
 };
+
+/* ---------- anonymous counts ---------- */
+// Counts visits and plays with GoatCounter: no cookies, and never an email address or anything a player types.
+// Only the public site is counted, not previews (?game=) or copies on your own computer. To leave your own visits
+// out, open the site once in each of your browsers with #toggle-goatcounter at the end of the address.
+const counting = (() => {
+  try { return !!CONFIG.counterUrl && location.hostname === new URL(CONFIG.siteUrl).hostname && !new URLSearchParams(location.search).get('game'); }
+  catch(e){ return false; }
+})();
+let countQueue = [];   // counts made before the counter has loaded
+function count(path, title){
+  if (!counting) return;
+  try {
+    const hit = { path, title, event: true };
+    if (countQueue) countQueue.push(hit); else window.goatcounter.count(hit);
+  } catch(e){}
+}
+function countGame(what, title){ if (!isPreview) count(`game-${String(viewN + 1).padStart(3, '0')}/${what}`, `Game #${viewN + 1}: ${title}`); }
+if (counting){
+  const c = document.createElement('script');
+  c.async = true; c.src = 'https://gc.zgo.at/count.js'; c.dataset.goatcounter = CONFIG.counterUrl;   // counts the visit itself
+  c.onload = () => { const waiting = countQueue; countQueue = null; waiting.forEach(h => { try { window.goatcounter.count(h); } catch(e){} }); };
+  document.head.appendChild(c);
+}
 
 /* ---------- CSV ---------- */
 function parseCSV(text){
@@ -2374,6 +2399,7 @@ function readCard(k){
 function giveHint(k){
   if (busy || state.status !== 'playing' || hintsUsed().includes(k) || state.solved.includes(k) || !game.hints[k]) return;
   state.hints = hintsUsed().concat(k); save(); renderHints();
+  countGame('hint', 'used a hint');
 }
 function updateButtons(){
   const done = state.status !== 'playing';
@@ -2411,6 +2437,7 @@ function toggle(id){
   if (i >= 0) sel.splice(i,1);
   else if (sel.length < 4) sel.push(id);
   else return;
+  if (!state.begun){ state.begun = 1; save(); countGame('started', 'started'); }
   els.board.querySelectorAll('.tile').forEach(b => b.setAttribute('aria-pressed', sel.includes(+b.dataset.id) ? 'true' : 'false'));
   updateButtons();
 }
@@ -2477,6 +2504,8 @@ function pickFact(){
 const LOWER_FIRST = /^(?:(?:In|A|An|By|After|As|According|Like|Many|Most|More|Only|Fans|Readers|Copies|Publishers|Physicist|Killing|Harsh|Bronze|Denouement|Synecdoche|Pentameter|Bildungsroman|Naturalism|Catharsis)\s(?!Cold Blood)|The (?=[a-z“]|(?:Inklings|Newbery|Hugo|Edgar|Romantic|American|Dewey|Montagues|Salem|Artful|University|Globe|White Witch|Other Mother|CIA|Brothers Grimm|Pequod)\b))/;
 async function finish(status){
   state.status = status; pickFact(); save();
+  if (status === 'won') countGame(`solved-${state.mistakes}-mistakes`, `solved with ${state.mistakes || 'no'} mistake${state.mistakes === 1 ? '' : 's'}`);
+  else countGame('lost', 'lost');
   if (!isPreview && !isArchive) updateStats(status === 'won');
   render();
   await wait(status === 'won' ? 1900 : 900);
@@ -2527,6 +2556,7 @@ function shareHTML(){
     (shareFact() ? `<br><br><i>${esc(shareFact())}</i>` : '') + `<br><br><a href="${url}">${url}</a></div>`;
 }
 async function share(){
+  countGame('share', 'shared');
   const text = shareText();
   // Phones and tablets: open the share menu with the text and the link. No file is attached:
   // Messages and other apps turn the link into a preview card with the banner (og-image.png).
@@ -2634,7 +2664,7 @@ $('#notifyForm').addEventListener('submit', e => {
   if ($('#notifyHp').value){ say('Success! You have been added to the notification list.', 'ok'); return; }  // spam trap
   btn.disabled = true; say('Submitting...');
   fetch(CONFIG.subscribeUrl, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ email: emailInput }) })
-    .then(() => { say('Success! You have been added to the notification list.', 'ok'); $('#notifyForm').reset(); btn.disabled = false; store.set('ll:subscribed', true); $('#signupBlock').hidden = true; })
+    .then(() => { say('Success! You have been added to the notification list.', 'ok'); $('#notifyForm').reset(); btn.disabled = false; store.set('ll:subscribed', true); $('#signupBlock').hidden = true; count('signup', 'Newsletter sign-up'); })
     .catch(err => { console.error('Error!', err.message); say('Something went wrong. Please try again.', 'bad'); btn.disabled = false; });
 });
 document.querySelectorAll('.soc').forEach(a => {
@@ -2845,7 +2875,9 @@ boot();
     $('#pickHow').textContent = PICK[t];
   }
   function setTheme(id){
+    const was = cur();
     id = window.ocSetThemeLook(id);
+    if (id !== was) count('theme/' + id, 'Theme: ' + id);
     try { localStorage.setItem('ll:theme', id); } catch(e){}
     mark(); decorate();
     const settle = () => { fitTiles(); refresh(); };
